@@ -1,770 +1,98 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Awaaz — Intelligence, in context.</title>
-
+<meta name="theme-color" content="#090b0d">
+<title>Awaaz — Your world, in context.</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg: #080a0e;
-  --panel: #101319;
-  --panel2: #15191e;
-  --border: rgba(255,255,255,.075);
-  --text: #f2f0ea;
-  --muted: #858a91;
-  --accent: #d5ff70;
-  --accent2: #b6d957;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(179,220,80,.055), transparent 70%);
-  top: -250px;
-  right: -200px;
-  pointer-events: none;
-}
-
-button { font: inherit; cursor: pointer; }
-
-.app {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 76px 1fr;
-}
-
-/* RAIL */
-
-.rail {
-  border-right: 1px solid var(--border);
-  padding: 22px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 26px;
-  background: #090b0e;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  z-index: 10;
-}
-
-.logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: var(--accent);
-  color: #10140a;
-  display: grid;
-  place-items: center;
-  font-family: 'Space Grotesk';
-  font-weight: 700;
-  font-size: 21px;
-  letter-spacing: -2px;
-}
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.nav-btn {
-  width: 46px;
-  height: 46px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #727981;
-  border-radius: 14px;
-  font-size: 19px;
-  transition: .2s;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  background: #171b20;
-  border-color: var(--border);
-  color: var(--accent);
-}
-
-.rail-bottom { margin-top: auto; }
-
-/* MAIN */
-
-.main {
-  padding: 30px 5vw 120px;
-  max-width: 1600px;
-  margin: auto;
-  width: 100%;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 65px;
-}
-
-.brand-small {
-  font-family: 'Space Grotesk';
-  font-size: 13px;
-  letter-spacing: 4px;
-  color: #b5b9bd;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 9px 13px;
-  border-radius: 30px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 12px #d5ff7070;
-}
-
-/* HERO */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 30px;
-  align-items: center;
-  margin-bottom: 48px;
-}
-
-.eyebrow {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-family: 'Space Grotesk';
-  font-weight: 500;
-  font-size: clamp(40px, 6vw, 76px);
-  letter-spacing: -4px;
-  line-height: 1.02;
-  margin: 0;
-}
-
-h1 span { color: #747b81; }
-
-.hero-desc {
-  color: var(--muted);
-  max-width: 500px;
-  margin-top: 22px;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ORB */
-
-.orb-area {
-  min-height: 260px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.orb {
-  width: 155px;
-  height: 155px;
-  border-radius: 50%;
-  position: relative;
-  background:
-    radial-gradient(circle at 35% 28%, #edffc2 0%, #c7ef75 9%, #86ad45 22%, #374522 44%, #11150e 70%);
-  box-shadow:
-    0 0 35px rgba(183,225,92,.1),
-    0 0 100px rgba(175,222,95,.06);
-  animation: float 5s ease-in-out infinite;
-}
-
-.orb::before {
-  content: "";
-  position: absolute;
-  inset: -20px;
-  border: 1px solid rgba(213,255,112,.12);
-  border-radius: 50%;
-  animation: rotate 16s linear infinite;
-}
-
-.orb::after {
-  content: "";
-  position: absolute;
-  inset: -38px;
-  border: 1px dashed rgba(213,255,112,.08);
-  border-radius: 50%;
-  animation: rotate 28s linear infinite reverse;
-}
-
-.orb-ring {
-  position: absolute;
-  width: 235px;
-  height: 75px;
-  border: 1px solid rgba(213,255,112,.12);
-  border-radius: 50%;
-  transform: rotate(-25deg);
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes rotate { to { transform: rotate(360deg); } }
-
-/* WORKSPACE */
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.section-heading h2 {
-  font-size: 12px;
-  font-weight: 500;
-  color: #b7bbc0;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.section-heading small { color: #656b72; font-size: 11px; }
-
-.mode-row {
-  display: flex;
-  gap: 9px;
-  margin-bottom: 25px;
-}
-
-.mode {
-  border: 1px solid var(--border);
-  background: #0e1115;
-  color: #777e85;
-  border-radius: 9px;
-  padding: 10px 17px;
-  font-size: 12px;
-  transition: .2s;
-}
-
-.mode.active {
-  color: var(--accent);
-  border-color: #d5ff7038;
-  background: #d5ff7008;
-}
-
-/* CARDS */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-bottom: 38px;
-}
-
-.card {
-  background: linear-gradient(145deg, #14181d, #0d1014);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 21px;
-  min-height: 158px;
-  transition: transform .2s, border .2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(213,255,112,.18);
-}
-
-.card-label {
-  color: #747c83;
-  font-size: 10px;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
-}
-
-.card-icon { font-size: 19px; margin-bottom: 20px; }
-
-.card h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.card p {
-  color: #7c8389;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* CHAT */
-
-.chat-wrap {
-  border: 1px solid rgba(213,255,112,.13);
-  background: linear-gradient(140deg, #121710, #0e1114 50%);
-  border-radius: 22px;
-  padding: 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.chat-wrap::before {
-  content: "";
-  position: absolute;
-  top: -130px;
-  right: -100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(213,255,112,.05), transparent 70%);
-  pointer-events: none;
-}
-
-.chat-title {
-  font-family: 'Space Grotesk';
-  font-size: 23px;
-  letter-spacing: -.8px;
-  margin-bottom: 7px;
-}
-
-.chat-sub {
-  color: #737b82;
-  font-size: 12px;
-  margin-bottom: 22px;
-}
-
-.messages {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  max-height: 340px;
-  overflow-y: auto;
-  padding: 5px 0;
-}
-
-.message {
-  max-width: 85%;
-  border-radius: 15px;
-  padding: 13px 16px;
-  font-size: 13px;
-  line-height: 1.75;
-  white-space: pre-wrap;
-}
-
-.message.ai {
-  align-self: flex-start;
-  color: #d5d8d1;
-  background: #1a1f1c;
-  border: 1px solid #ffffff09;
-}
-
-.message.user {
-  align-self: flex-end;
-  color: #11150b;
-  background: var(--accent);
-}
-
-.message.error {
-  color: #ffb0a9;
-  background: #2b1516;
-}
-
-.input-area {
-  margin-top: 16px;
-  border: 1px solid #333a32;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  padding: 7px;
-  background: #0a0d0b;
-  gap: 10px;
-}
-
-.input-area:focus-within {
-  border-color: #d5ff7045;
-}
-
-.input-area textarea {
-  flex: 1;
-  resize: none;
-  min-height: 42px;
-  max-height: 140px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: white;
-  padding: 12px;
-  font: inherit;
-  font-size: 13px;
-}
-
-.input-area textarea::placeholder { color: #61676a; }
-
-.send {
-  border: 0;
-  background: var(--accent);
-  color: #11150b;
-  border-radius: 10px;
-  width: 43px;
-  height: 43px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.send:hover { background: white; }
-.send:disabled { opacity: .4; cursor: wait; }
-
-.input-footer {
-  display: flex;
-  justify-content: space-between;
-  color: #545b61;
-  font-size: 10px;
-  margin: 12px 3px 0;
-}
-
-.footer {
-  text-align: center;
-  color: #51575d;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 65px;
-}
-
-@media(max-width:900px) {
-  .hero { grid-template-columns: 1fr 210px; }
-  .cards { grid-template-columns: repeat(2,1fr); }
-}
-
-@media(max-width:600px) {
-  .app { grid-template-columns: 58px 1fr; }
-  .rail { padding: 17px 6px; gap: 22px; }
-  .logo { width: 38px; height: 38px; }
-  .nav-btn { width: 42px; height: 42px; }
-  .main { padding: 22px 16px 100px; }
-  .topbar { margin-bottom: 38px; }
-  .brand-small { letter-spacing: 2px; font-size: 11px; }
-  .status { padding: 7px 9px; font-size: 9px; }
-  .hero { grid-template-columns: 1fr; gap: 5px; }
-  h1 { font-size: 49px; letter-spacing: -3px; }
-  .orb-area { min-height: 200px; }
-  .orb { width: 115px; height: 115px; }
-  .orb-ring { width: 180px; height: 60px; }
-  .cards { grid-template-columns: 1fr 1fr; gap: 9px; }
-  .card { padding: 15px; min-height: 145px; }
-  .card h3 { font-size: 14px; }
-  .chat-wrap { padding: 16px; }
-  .chat-title { font-size: 20px; }
-  .message { max-width: 95%; font-size: 12px; }
-}
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b0d;--panel:#101416;--panel2:#14191a;--line:rgba(235,242,221,.09);--text:#f2f3ed;--muted:#858d89;--lime:#d6f77a;--gold:#d6b783;--font:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
+body:before{content:'';position:fixed;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 4%,rgba(176,198,103,.09),transparent 35%),radial-gradient(ellipse at 4% 60%,rgba(107,133,126,.05),transparent 30%);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:1px solid var(--lime);outline-offset:3px}
+.shell{display:grid;grid-template-columns:78px minmax(0,1fr);min-height:100vh}.rail{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);background:rgba(10,12,14,.86);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;padding:22px 12px;gap:27px;z-index:5}
+.brandmark{height:42px;width:42px;border-radius:14px;background:linear-gradient(135deg,#e5f9a9,#b5d35b);display:grid;place-items:center;color:#12170c;font:800 21px var(--display);letter-spacing:-2px;box-shadow:0 5px 24px #d6f77a12}
+.navstack{display:grid;gap:10px}.navbtn{height:43px;width:43px;border-radius:13px;border:1px solid transparent;background:transparent;color:#78817c;font-size:17px;transition:.2s}.navbtn:hover,.navbtn.selected{background:#1a201b;color:var(--lime);border-color:#d6f77a20}.railbottom{margin-top:auto}
+main{width:min(1440px,100%);margin:auto;padding:30px clamp(20px,5vw,74px) 100px}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}.wordmark{font:700 12px var(--display);letter-spacing:4px;color:#c6cbc2}.wordmark span{color:var(--gold)}.online{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#9ca39c;font-size:10px;letter-spacing:1.4px}.live-dot{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 11px #d6f77a88}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:center;gap:25px;margin-bottom:54px}.overline{font-size:10px;letter-spacing:3px;color:var(--lime);text-transform:uppercase;margin-bottom:20px}.headline{font:500 clamp(42px,6.5vw,83px)/1.03 var(--display);letter-spacing:-4.5px;margin:0}.headline .soft{color:#737b77}.hero-copy{color:var(--muted);font-size:14px;line-height:1.85;max-width:520px;margin:23px 0 0}.core{height:290px;display:grid;place-items:center;position:relative}.core-orbit{position:absolute;width:250px;height:98px;border:1px solid #d6f77a20;border-radius:50%;transform:rotate(-29deg)}.core-orbit.two{width:250px;height:98px;transform:rotate(40deg);border-color:#d6b78318}.core-orbit.three{width:222px;height:222px;border:1px dashed #d6f77a13}.core-globe{width:142px;height:142px;border-radius:50%;position:relative;background:radial-gradient(circle at 31% 25%,#f2ffd3 0,#d5f77a 8%,#95b850 19%,#43582a 39%,#1c2514 62%,#0c100a 75%);box-shadow:0 0 35px #d6f77a15,0 0 95px #d6f77a09;animation:breathe 5s ease-in-out infinite}.core-globe:after{content:'';position:absolute;inset:13px;border-radius:50%;border:1px solid #f0ffbd17;box-shadow:inset 8px 2px 25px #111a0b66}.core-label{position:absolute;bottom:6px;font-size:9px;color:#727b74;letter-spacing:2px;text-transform:uppercase}@keyframes breathe{50%{transform:translateY(-9px);filter:brightness(1.08)}}@keyframes orbit{to{transform:rotate(331deg)}}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sectionhead h2{margin:0;font-size:11px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;color:#b4bcb4}.sectionhead small{font-size:10px;color:#68716c;letter-spacing:1px}.switches{display:flex;gap:8px;margin-bottom:21px}.switch{border:1px solid var(--line);background:#0d1011;color:#858e87;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s}.switch.active{border-color:#d6f77a45;background:#d6f77a0c;color:var(--lime)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:34px}.tile{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(140deg,#151a18,#101314 68%);padding:20px;min-height:165px;transition:.25s}.tile:hover{transform:translateY(-3px);border-color:#d6f77a30}.tile:after{content:'';position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#d6f77a09,transparent 70%);right:-60px;bottom:-65px}.tile-icon{font-size:18px;color:var(--gold);margin-bottom:21px}.tile-tag{font-size:9px;letter-spacing:1.5px;color:#7e8981;text-transform:uppercase}.tile h3{font:600 15px var(--display);margin:7px 0}.tile p{font-size:11px;line-height:1.65;color:#808983;margin:0;max-width:250px}
+.chat{border:1px solid #d6f77a20;border-radius:21px;background:linear-gradient(135deg,#141a15,#101314 60%);padding:24px;position:relative;overflow:hidden}.chat:before{content:'';position:absolute;right:-100px;top:-140px;width:320px;height:320px;background:radial-gradient(circle,#d6f77a08,transparent 68%);pointer-events:none}.chat-head{position:relative}.chat-title{font:600 23px var(--display);letter-spacing:-.7px}.chat-desc{font-size:12px;color:#808982;margin-top:7px}.thread{position:relative;display:flex;flex-direction:column;gap:12px;max-height:370px;overflow:auto;margin:24px 0 14px}.bubble{max-width:85%;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.assistant{align-self:flex-start;background:#1b211d;border:1px solid #ffffff08;color:#e0e5db}.bubble.user{align-self:flex-end;background:var(--lime);color:#151a0d}.bubble.error{align-self:flex-start;background:#321c1b;color:#ffc4bb;border:1px solid #ff8a7b18}.composer{position:relative;display:flex;align-items:center;gap:8px;background:#0b0e0c;border:1px solid #333c32;border-radius:14px;padding:7px;transition:.2s}.composer:focus-within{border-color:#d6f77a40}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:150px;background:transparent;border:0;outline:0;color:#f4f6ee;padding:11px;font:13px var(--font)}.composer textarea::placeholder{color:#626a64}.send{height:42px;width:42px;flex:0 0 42px;border:0;border-radius:10px;background:var(--lime);color:#14190d;font-size:19px;transition:.2s}.send:hover{background:#f0ffbd}.send:disabled{opacity:.5;cursor:wait}.chatfoot{display:flex;justify-content:space-between;gap:12px;color:#626c65;font-size:9px;letter-spacing:.9px;margin-top:12px}.footer{text-align:center;color:#555e57;font-size:9px;letter-spacing:2px;margin-top:57px}
+@media(max-width:900px){.hero{grid-template-columns:1fr 240px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.shell{grid-template-columns:58px minmax(0,1fr)}.rail{padding:17px 6px;gap:21px}.brandmark{width:38px;height:38px}.navbtn{width:42px;height:42px}.main{padding:21px 15px 85px}.topline{margin-bottom:35px}.wordmark{font-size:10px;letter-spacing:2px}.online{font-size:9px;padding:8px 9px}.hero{grid-template-columns:1fr;gap:0}.headline{font-size:50px;letter-spacing:-3px}.hero-copy{font-size:12px;margin-top:17px}.core{height:218px}.core-globe{width:112px;height:112px}.core-orbit{width:200px;height:75px}.core-orbit.three{width:188px;height:188px}.cards{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:15px;min-height:150px}.tile h3{font-size:13px}.tile p{font-size:10px}.chat{padding:16px}.chat-title{font-size:20px}.bubble{max-width:96%;font-size:12px}.chatfoot{font-size:8px}.footer{margin-top:42px}}
 </style>
 </head>
-
 <body>
-<div class="app">
-
-  <!-- LEFT RAIL -->
-  <aside class="rail">
-    <div class="logo">A</div>
-
-    <nav class="nav">
-      <button class="nav-btn active" title="Home" onclick="goHome()">⌂</button>
-      <button class="nav-btn" title="Intelligence" onclick="focusChat()">◈</button>
-      <button class="nav-btn" title="Personal" onclick="setMode('personal')">◉</button>
-      <button class="nav-btn" title="Business" onclick="setMode('business')">◇</button>
-    </nav>
-
-    <div class="rail-bottom">
-      <button class="nav-btn" title="Connection status" onclick="checkConnection()">⌁</button>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-
-    <header class="topbar">
-      <div class="brand-small">PROJECT / AWAAZ</div>
-      <div class="status">
-        <span class="dot" id="statusDot"></span>
-        <span id="statusText">SYSTEM READY</span>
-      </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
-        <h1>Your world,<br><span>in context.</span></h1>
-        <p class="hero-desc">
-          Not just answers. Awaaz is a space to think, plan,
-          understand what matters, and move forward.
-        </p>
-      </div>
-
-      <div class="orb-area">
-        <div class="orb-ring"></div>
-        <div class="orb"></div>
-      </div>
-    </section>
-
-    <!-- MODES -->
-    <section>
-      <div class="section-heading">
-        <h2>Your Workspace</h2>
-        <small id="modeLabel">PERSONAL MODE</small>
-      </div>
-
-      <div class="mode-row">
-        <button class="mode active" id="personalMode" onclick="setMode('personal')">◉ Personal</button>
-        <button class="mode" id="businessMode" onclick="setMode('business')">◇ Business</button>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon">◷</div>
-          <div class="card-label">Daily direction</div>
-          <h3>Plan your day</h3>
-          <p>Organize priorities and find your next step.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">◈</div>
-          <div class="card-label">Intelligence</div>
-          <h3>Understand what's happening</h3>
-          <p>Explore news, ideas and emerging trends.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">↗</div>
-          <div class="card-label">Forward thinking</div>
-          <h3>Explore opportunities</h3>
-          <p>Turn your thoughts into practical possibilities.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI CHAT -->
-    <section class="chat-wrap" id="chat">
-      <div class="eyebrow">AWAaz / AI CORE</div>
-      <div class="chat-title">Let's think beyond.</div>
-      <div class="chat-sub">Ask a question. Explore an idea. Start somewhere.</div>
-
-      <div class="messages" id="messages">
-        <div class="message ai">
-          I'm Awaaz. Tell me what's on your mind, what you're trying to figure out, or what you'd like to work on.
-        </div>
-      </div>
-
-      <div class="input-area">
-        <textarea id="prompt" rows="1" placeholder="Talk to Awaaz..." onkeydown="handleKey(event)"></textarea>
-        <button class="send" id="sendBtn" onclick="sendMessage()">↑</button>
-      </div>
-
-      <div class="input-footer">
-        <span id="modeHint">PERSONAL CONTEXT</span>
-        <span>ENTER TO SEND · SHIFT + ENTER NEW LINE</span>
-      </div>
-    </section>
-
-    <div class="footer">PROJECT AWAAZ · INTELLIGENCE, IN CONTEXT</div>
-  </main>
+<div class="shell">
+ <aside class="rail">
+  <div class="brandmark">A</div>
+  <nav class="navstack" aria-label="Workspace navigation">
+   <button class="navbtn selected" title="Home" onclick="home()">⌂</button>
+   <button class="navbtn" title="AI Chat" onclick="openChat()">◈</button>
+   <button class="navbtn" title="Personal mode" onclick="setMode('personal')">◉</button>
+   <button class="navbtn" title="Business mode" onclick="setMode('business')">◇</button>
+  </nav>
+  <div class="railbottom"><button class="navbtn" title="Check connection" onclick="checkHealth()">⌁</button></div>
+ </aside>
+ <main class="main">
+  <header class="topline"><div class="wordmark">PROJECT <span>AWAAZ</span></div><div class="online"><span class="live-dot" id="statusDot"></span><span id="statusText">READY</span></div></header>
+  <section class="hero">
+   <div><div class="overline">PERSONAL INTELLIGENCE / 01</div><h1 class="headline">Your world,<br><span class="soft">in context.</span></h1><p class="hero-copy" id="heroCopy">A quieter kind of intelligence. Think clearly, plan what matters, and make sense of what’s moving around you.</p></div>
+   <div class="core" aria-label="Animated Awaaz intelligence core"><div class="core-orbit"></div><div class="core-orbit two"></div><div class="core-orbit three"></div><div class="core-globe"></div><div class="core-label">AWAaz intelligence core</div></div>
+  </section>
+  <section>
+   <div class="sectionhead"><h2>Your workspace</h2><small id="modeLabel">PERSONAL / SPACE</small></div>
+   <div class="switches"><button class="switch active" id="personalBtn" onclick="setMode('personal')">◉ Personal</button><button class="switch" id="businessBtn" onclick="setMode('business')">◇ Business</button></div>
+   <div class="cards">
+    <article class="tile"><div class="tile-icon">◷</div><div class="tile-tag">Daily direction</div><h3>Find your next step</h3><p>Turn a busy day into a clear set of priorities.</p></article>
+    <article class="tile"><div class="tile-icon">✳</div><div class="tile-tag">Signal & context</div><h3>See what matters</h3><p>Explore ideas, patterns, and questions worth attention.</p></article>
+    <article class="tile"><div class="tile-icon">↗</div><div class="tile-tag">Forward thinking</div><h3>Move an idea forward</h3><p>Shape a thought into something practical and actionable.</p></article>
+   </div>
+  </section>
+  <section class="chat" id="chat">
+   <div class="chat-head"><div class="overline">AWAAZ / CONVERSATION</div><div class="chat-title">What’s on your mind?</div><div class="chat-desc">Start with a thought. We’ll work through it together.</div></div>
+   <div class="thread" id="messages"><div class="bubble assistant">I’m Awaaz. Ask me a question, explore an idea, or tell me what you’re trying to figure out.</div></div>
+   <div class="composer"><textarea id="prompt" rows="1" placeholder="Message Awaaz…" onkeydown="onInputKey(event)"></textarea><button class="send" id="sendBtn" aria-label="Send message" onclick="sendMessage()">↑</button></div>
+   <div class="chatfoot"><span id="modeHint">PERSONAL CONTEXT</span><span>ENTER TO SEND · SHIFT + ENTER FOR LINE BREAK</span></div>
+  </section>
+  <div class="footer">PROJECT AWAAZ · INTELLIGENCE, IN CONTEXT</div>
+ </main>
 </div>
-
 <script>
-/* ==============================
-   AWAAZ BACKEND CONNECTION
-================================ */
-
-// Your existing Render backend
-const API_BASE = "https://awaaz-backend-j68d.onrender.com";
-
-// Expected backend endpoint
-const CHAT_ENDPOINT = API_BASE + "/chat";
-
-let currentMode = "personal";
+const API_BASE = 'https://awaaz-backend-j68d.onrender.com';
+const CHAT_ENDPOINT = API_BASE + '/chat';
+let currentMode = 'personal';
 let busy = false;
 
-function setMode(mode) {
-  currentMode = mode;
-
-  document.getElementById("personalMode").classList.toggle("active", mode === "personal");
-  document.getElementById("businessMode").classList.toggle("active", mode === "business");
-
-  document.getElementById("modeLabel").textContent =
-    mode.toUpperCase() + " MODE";
-
-  document.getElementById("modeHint").textContent =
-    mode.toUpperCase() + " CONTEXT";
-
-  const desc = document.querySelector(".hero-desc");
-
-  if (mode === "business") {
-    desc.textContent =
-      "Think strategically. Explore opportunities, analyze challenges, and develop ideas into practical business plans.";
-  } else {
-    desc.textContent =
-      "Not just answers. Awaaz is a space to think, plan, understand what matters, and move forward.";
-  }
+function setMode(mode){
+ currentMode=mode;
+ document.getElementById('personalBtn').classList.toggle('active',mode==='personal');
+ document.getElementById('businessBtn').classList.toggle('active',mode==='business');
+ document.getElementById('modeLabel').textContent=mode.toUpperCase()+' / SPACE';
+ document.getElementById('modeHint').textContent=mode.toUpperCase()+' CONTEXT';
+ document.getElementById('heroCopy').textContent=mode==='business'?'Think strategically. Explore opportunities, examine challenges, and develop ideas into practical plans.':'A quieter kind of intelligence. Think clearly, plan what matters, and make sense of what’s moving around you.';
 }
-
-function goHome() {
-  window.scrollTo({top: 0, behavior: "smooth"});
+function home(){window.scrollTo({top:0,behavior:'smooth'});}
+function openChat(){document.getElementById('chat').scrollIntoView({behavior:'smooth'});document.getElementById('prompt').focus();}
+function onInputKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function addMessage(text,type='assistant'){
+ const thread=document.getElementById('messages');const el=document.createElement('div');el.className='bubble '+type;el.textContent=text;thread.appendChild(el);thread.scrollTop=thread.scrollHeight;return el;
 }
-
-function focusChat() {
-  document.getElementById("chat").scrollIntoView({behavior: "smooth"});
-  document.getElementById("prompt").focus();
+function setStatus(text,ok=true){document.getElementById('statusText').textContent=text;document.getElementById('statusDot').style.background=ok?'var(--lime)':'#ff766d';}
+async function sendMessage(){
+ if(busy)return;const input=document.getElementById('prompt');const text=input.value.trim();if(!text)return;
+ input.value='';addMessage(text,'user');busy=true;const btn=document.getElementById('sendBtn');btn.disabled=true;setStatus('THINKING');const loading=addMessage('Thinking…','assistant');
+ try{
+  const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+  const data=await response.json().catch(()=>({}));loading.remove();
+  if(!response.ok)throw new Error(data.detail||data.message||('HTTP '+response.status));
+  const reply=data.response??data.reply??data.message??data.output??data.answer;
+  if(typeof reply==='string'&&reply.trim())addMessage(reply,'assistant');else addMessage('Server replied, but the response format was unexpected.','error');
+  setStatus('CONNECTED',true);
+ }catch(err){loading.remove();addMessage('Could not connect: '+err.message+'\nPlease check the backend deployment and chat endpoint.','error');setStatus('CONNECTION ISSUE',false);}
+ finally{busy=false;btn.disabled=false;input.focus();}
 }
-
-function handleKey(e) {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
-}
-
-function addMessage(text, type = "ai") {
-  const messages = document.getElementById("messages");
-  const div = document.createElement("div");
-  div.className = "message " + type;
-
-  // Safe text rendering; never interpret AI output as HTML
-  div.textContent = text;
-
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-  return div;
-}
-
-function setStatus(text, online = true) {
-  document.getElementById("statusText").textContent = text;
-  document.getElementById("statusDot").style.background =
-    online ? "#d5ff70" : "#ff766d";
-}
-
-async function sendMessage() {
-  if (busy) return;
-
-  const input = document.getElementById("prompt");
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  input.value = "";
-  addMessage(text, "user");
-
-  busy = true;
-  const sendBtn = document.getElementById("sendBtn");
-  sendBtn.disabled = true;
-
-  setStatus("AWAAZ THINKING");
-
-  const loading = addMessage("Thinking...", "ai");
-
-  try {
-    const response = await fetch(CHAT_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: text,
-        mode: currentMode
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    loading.remove();
-
-    if (!response.ok) {
-      throw new Error(
-        data.detail || data.message || "Server returned HTTP " + response.status
-      );
-    }
-
-    // Supports common response keys
-    const reply =
-      data.response ??
-      data.reply ??
-      data.message ??
-      data.output ??
-      data.answer;
-
-    if (typeof reply === "string" && reply.trim()) {
-      addMessage(reply, "ai");
-    } else {
-      addMessage("The server responded, but no readable reply was found. Check the backend response format.", "error");
-    }
-
-    setStatus("SYSTEM READY", true);
-
-  } catch (error) {
-    loading.remove();
-
-    addMessage(
-      "Connection issue: " + error.message +
-      "\n\nCheck that the Awaaz backend is running and the /chat endpoint is correct.",
-      "error"
-    );
-
-    setStatus("CONNECTION ISSUE", false);
-
-  } finally {
-    busy = false;
-    sendBtn.disabled = false;
-    input.focus();
-  }
-}
-
-async function checkConnection() {
-  setStatus("CHECKING");
-
-  try {
-    const response = await fetch(API_BASE + "/health");
-    const data = await response.json();
-
-    if (response.ok) {
-      setStatus("BACKEND CONNECTED", true);
-      addMessage("Backend health check successful. " + JSON.stringify(data), "ai");
-    } else {
-      setStatus("BACKEND ERROR", false);
-    }
-  } catch (e) {
-    setStatus("BACKEND OFFLINE", false);
-    addMessage("Could not reach backend health endpoint. " + e.message, "error");
-  }
-}
+async function checkHealth(){setStatus('CHECKING');try{const res=await fetch(API_BASE+'/health');const data=await res.json();if(!res.ok)throw new Error('HTTP '+res.status);setStatus('BACKEND OK',true);addMessage('Backend health check passed. '+JSON.stringify(data),'assistant');}catch(e){setStatus('OFFLINE',false);addMessage('Health check failed: '+e.message,'error');}}
 </script>
 </body>
 </html>
