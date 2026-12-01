@@ -1,4 +1,5 @@
 
+
 import json
 from datetime import datetime
 from typing import Any
@@ -107,4 +108,3 @@ def generate_daily_intelligence(
             "engine": "Awaaz Daily Intelligence",
             "error": "Unable to generate briefing at this time."
         }
-
