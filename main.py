@@ -1,13 +1,18 @@
 
+
 import os
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from openai import OpenAI
+
+# -------------------------
+# CONFIG
+# -------------------------
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("awaaz")
@@ -18,8 +23,8 @@ API_KEY = os.getenv("OPENAI_API_KEY")
 
 app = FastAPI(
     title="Project Awaaz API",
-    version="4.0.0",
-    description="Personal and Business AI Workspace"
+    version="5.0.0",
+    description="Awaaz Personal Intelligence and Life Radar API"
 )
 
 origins = os.getenv("CORS_ORIGINS", "*").split(",")
@@ -55,7 +60,18 @@ class TaskCreate(BaseModel):
     priority: Literal["low", "medium", "high"] = "medium"
 
 
-# Temporary storage (resets when server restarts)
+class LifeRadarRequest(BaseModel):
+    goals: list[str] = Field(default_factory=list, max_length=10)
+    context: str = Field(default="", max_length=6000)
+    mode: Literal["personal", "business"] = "personal"
+
+
+# -------------------------
+# TEMPORARY STORAGE
+# -------------------------
+# Data resets when Render restarts.
+# Database storage will be added in a later upgrade.
+
 tasks = []
 task_counter = 1
 
@@ -65,6 +81,7 @@ task_counter = 1
 # -------------------------
 
 def ask_ai(message: str, mode: str = "personal") -> str:
+
     if not client:
         raise HTTPException(
             status_code=503,
@@ -73,22 +90,37 @@ def ask_ai(message: str, mode: str = "personal") -> str:
 
     if mode == "business":
         system_prompt = """
-You are Awaaz Business Intelligence Assistant.
-Help with business planning, productivity, customer communication,
-strategy, decision-making, operations and ideas.
+You are Awaaz Business Intelligence.
 
-Be practical, structured, honest and clear.
-Never invent market data, customers, sales figures or live information.
+Help with:
+- Business priorities
+- Planning and strategy
+- Operations
+- Productivity
+- Decisions
+- Opportunities
+
+Be practical, clear and structured.
+Never invent financial data, customers, live market data or completed work.
+Clearly label assumptions.
 """
     else:
         system_prompt = """
-You are Awaaz Personal Intelligence Assistant.
-Help the user plan their day, organize priorities,
-understand information, manage tasks and make thoughtful decisions.
+You are Awaaz Personal Intelligence.
 
-Be proactive in suggesting useful next steps.
-Do not claim access to personal apps, messages, location,
-calendar or live information unless it is explicitly provided.
+Your purpose is to help users:
+- Understand priorities
+- Organize their day
+- Think through decisions
+- Manage tasks and goals
+- Identify useful opportunities
+- Make progress with practical next steps
+
+Be intelligent, supportive, concise and proactive.
+Do not invent personal information or claim access to calendars,
+messages, notifications, location or apps.
+Use only context supplied to you.
+Avoid overwhelming users with unnecessary tasks.
 """
 
     try:
@@ -100,10 +132,17 @@ calendar or live information unless it is explicitly provided.
             ],
             timeout=40
         )
-        return result.choices[0].message.content or "I couldn't generate a response."
 
-    except Exception as exc:
+        answer = result.choices[0].message.content
+
+        return answer or "I couldn't generate a response."
+
+    except HTTPException:
+        raise
+
+    except Exception:
         logger.exception("AI request failed")
+
         raise HTTPException(
             status_code=502,
             detail="Awaaz AI could not complete the request."
@@ -118,8 +157,8 @@ calendar or live information unless it is explicitly provided.
 def home():
     return {
         "app": APP_NAME,
-        "version": "4.0.0",
-        "message": "Awaaz intelligence engine is running."
+        "version": "5.0.0",
+        "message": "Awaaz Intelligence Engine is running."
     }
 
 
@@ -129,16 +168,17 @@ def health():
         "status": "ok",
         "api_configured": bool(API_KEY),
         "model": MODEL,
-        "timestamp": datetime.utcnow().isoformat()
+        "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
 
 # -------------------------
-# CHAT
+# AI CHAT
 # -------------------------
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(data: ChatRequest):
+
     response = ask_ai(data.message, data.mode)
 
     return ChatResponse(
@@ -154,28 +194,31 @@ def chat(data: ChatRequest):
 
 @app.get("/briefing")
 def daily_briefing():
+
     today = datetime.now().strftime("%A, %d %B %Y")
 
-    completed = sum(1 for t in tasks if t["completed"])
-    pending = sum(1 for t in tasks if not t["completed"])
+    completed = sum(1 for task in tasks if task["completed"])
+    pending = sum(1 for task in tasks if not task["completed"])
 
     prompt = f"""
-Create a useful daily briefing for today: {today}.
+Create today's practical briefing for {today}.
 
-My current tasks:
+My tasks:
 {tasks}
 
-Completed tasks: {completed}
-Pending tasks: {pending}
+Completed: {completed}
+Pending: {pending}
 
-Give me:
-1. A short opening summary
-2. Three priorities for today
-3. A practical time-management suggestion
-4. One thing I should avoid wasting time on
+Organize the briefing into:
 
-Do not pretend you know my calendar, news, location or activities.
-Use only the information provided.
+1. Today's overview
+2. Three important priorities
+3. What needs attention
+4. A realistic schedule suggestion
+5. One useful next move
+
+Do not invent my calendar, personal activities, news or commitments.
+Use only the supplied information.
 """
 
     return {
@@ -183,6 +226,91 @@ Use only the information provided.
         "briefing": ask_ai(prompt, "personal"),
         "pending_tasks": pending,
         "completed_tasks": completed
+    }
+
+
+# -------------------------
+# LIFE RADAR
+# -------------------------
+
+@app.post("/life-radar")
+def life_radar(data: LifeRadarRequest):
+
+    pending_tasks = [
+        task for task in tasks if not task["completed"]
+    ]
+
+    completed_tasks = [
+        task for task in tasks if task["completed"]
+    ]
+
+    task_summary = "\n".join(
+        [
+            f"- {task['title']} | Priority: {task['priority']}"
+            for task in pending_tasks
+        ]
+    )
+
+    if not task_summary:
+        task_summary = "No pending tasks have been added."
+
+    goals_summary = "\n".join(
+        f"- {goal}" for goal in data.goals
+    )
+
+    if not goals_summary:
+        goals_summary = "No goals provided."
+
+    prompt = f"""
+Generate a Life Radar report for Awaaz.
+
+USER GOALS:
+{goals_summary}
+
+USER CONTEXT:
+{data.context or "No additional context provided."}
+
+PENDING TASKS:
+{task_summary}
+
+COMPLETED TASK COUNT:
+{len(completed_tasks)}
+
+Create the following sections:
+
+FOCUS NOW
+Identify the most useful priority to focus on first.
+
+UPCOMING
+Identify what the user should prepare for based only on the
+provided goals, context and tasks. Do not invent deadlines.
+
+NEEDS ATTENTION
+Highlight pending tasks, potential blockers or gaps.
+Do not invent emergencies.
+
+OPPORTUNITY RADAR
+Suggest up to 3 useful opportunities, ideas or improvements
+related to the supplied goals and context.
+Clearly label suggestions as ideas, not discovered events.
+
+NEXT MOVE
+Give one specific, achievable action the user can take now.
+
+Keep the response useful, realistic and easy to scan.
+Avoid generic filler and avoid making up personal information.
+Mode: {data.mode}
+"""
+
+    radar = ask_ai(prompt, data.mode)
+
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "mode": data.mode,
+        "pending_tasks": len(pending_tasks),
+        "completed_tasks": len(completed_tasks),
+        "goals_received": len(data.goals),
+        "radar": radar
     }
 
 
@@ -197,14 +325,15 @@ def get_tasks():
 
 @app.post("/tasks")
 def create_task(data: TaskCreate):
+
     global task_counter
 
     task = {
         "id": task_counter,
-        "title": data.title,
+        "title": data.title.strip(),
         "priority": data.priority,
         "completed": False,
-        "created_at": datetime.utcnow().isoformat()
+        "created_at": datetime.now(timezone.utc).isoformat()
     }
 
     tasks.append(task)
@@ -215,22 +344,39 @@ def create_task(data: TaskCreate):
 
 @app.patch("/tasks/{task_id}")
 def complete_task(task_id: int):
+
     for task in tasks:
+
         if task["id"] == task_id:
+
             task["completed"] = not task["completed"]
+
             return task
 
-    raise HTTPException(status_code=404, detail="Task not found")
+    raise HTTPException(
+        status_code=404,
+        detail="Task not found"
+    )
 
 
 @app.delete("/tasks/{task_id}")
 def delete_task(task_id: int):
-    for index, task in enumerate(tasks):
-        if task["id"] == task_id:
-            tasks.pop(index)
-            return {"success": True, "message": "Task deleted"}
 
-    raise HTTPException(status_code=404, detail="Task not found")
+    for index, task in enumerate(tasks):
+
+        if task["id"] == task_id:
+
+            tasks.pop(index)
+
+            return {
+                "success": True,
+                "message": "Task deleted"
+            }
+
+    raise HTTPException(
+        status_code=404,
+        detail="Task not found"
+    )
 
 
 # -------------------------
@@ -239,14 +385,17 @@ def delete_task(task_id: int):
 
 @app.post("/suggest-tasks")
 def suggest_tasks(data: ChatRequest):
-    prompt = f"""
-Based on this request, suggest 5 useful actionable tasks.
 
-Request:
+    prompt = f"""
+Suggest 5 practical actionable tasks based on this request:
+
 {data.message}
 
-Give concise task titles.
-Do not invent completed work.
+Rules:
+- Keep each task short.
+- Prioritize practical actions.
+- Do not claim any task is completed.
+- Avoid repeating the same idea.
 """
 
     return {
