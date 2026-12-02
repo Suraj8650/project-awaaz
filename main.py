@@ -1,5 +1,4 @@
 
-
 import os
 import logging
 from datetime import datetime, timezone
@@ -9,6 +8,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from openai import OpenAI
+
+# Authentication router
+from auth import router as auth_router
 
 # -------------------------
 # CONFIG
@@ -23,10 +25,11 @@ API_KEY = os.getenv("OPENAI_API_KEY")
 
 app = FastAPI(
     title="Project Awaaz API",
-    version="5.0.0",
+    version="6.0.0",
     description="Awaaz Personal Intelligence and Life Radar API"
 )
 
+# CORS
 origins = os.getenv("CORS_ORIGINS", "*").split(",")
 
 app.add_middleware(
@@ -37,7 +40,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# OpenAI client
 client = OpenAI(api_key=API_KEY) if API_KEY else None
+
+# Connect authentication endpoints
+app.include_router(auth_router)
 
 
 # -------------------------
@@ -67,10 +74,8 @@ class LifeRadarRequest(BaseModel):
 
 
 # -------------------------
-# TEMPORARY STORAGE
+# TEMPORARY TASK STORAGE
 # -------------------------
-# Data resets when Render restarts.
-# Database storage will be added in a later upgrade.
 
 tasks = []
 task_counter = 1
@@ -101,14 +106,14 @@ Help with:
 - Opportunities
 
 Be practical, clear and structured.
-Never invent financial data, customers, live market data or completed work.
+Never invent financial data, customers or completed work.
 Clearly label assumptions.
 """
     else:
         system_prompt = """
 You are Awaaz Personal Intelligence.
 
-Your purpose is to help users:
+Help users:
 - Understand priorities
 - Organize their day
 - Think through decisions
@@ -117,10 +122,8 @@ Your purpose is to help users:
 - Make progress with practical next steps
 
 Be intelligent, supportive, concise and proactive.
-Do not invent personal information or claim access to calendars,
-messages, notifications, location or apps.
+Do not invent personal information.
 Use only context supplied to you.
-Avoid overwhelming users with unnecessary tasks.
 """
 
     try:
@@ -133,16 +136,16 @@ Avoid overwhelming users with unnecessary tasks.
             timeout=40
         )
 
-        answer = result.choices[0].message.content
-
-        return answer or "I couldn't generate a response."
+        return (
+            result.choices[0].message.content
+            or "I couldn't generate a response."
+        )
 
     except HTTPException:
         raise
 
     except Exception:
         logger.exception("AI request failed")
-
         raise HTTPException(
             status_code=502,
             detail="Awaaz AI could not complete the request."
@@ -150,14 +153,14 @@ Avoid overwhelming users with unnecessary tasks.
 
 
 # -------------------------
-# STATUS
+# HOME AND HEALTH
 # -------------------------
 
 @app.get("/")
 def home():
     return {
         "app": APP_NAME,
-        "version": "5.0.0",
+        "version": "6.0.0",
         "message": "Awaaz Intelligence Engine is running."
     }
 
@@ -210,15 +213,13 @@ Completed: {completed}
 Pending: {pending}
 
 Organize the briefing into:
-
 1. Today's overview
 2. Three important priorities
 3. What needs attention
 4. A realistic schedule suggestion
 5. One useful next move
 
-Do not invent my calendar, personal activities, news or commitments.
-Use only the supplied information.
+Do not invent personal activities or commitments.
 """
 
     return {
@@ -245,10 +246,8 @@ def life_radar(data: LifeRadarRequest):
     ]
 
     task_summary = "\n".join(
-        [
-            f"- {task['title']} | Priority: {task['priority']}"
-            for task in pending_tasks
-        ]
+        f"- {task['title']} | Priority: {task['priority']}"
+        for task in pending_tasks
     )
 
     if not task_summary:
@@ -276,29 +275,24 @@ PENDING TASKS:
 COMPLETED TASK COUNT:
 {len(completed_tasks)}
 
-Create the following sections:
+Create these sections:
 
 FOCUS NOW
-Identify the most useful priority to focus on first.
+Identify the most useful priority.
 
 UPCOMING
-Identify what the user should prepare for based only on the
-provided goals, context and tasks. Do not invent deadlines.
+Identify what the user should prepare for.
 
 NEEDS ATTENTION
-Highlight pending tasks, potential blockers or gaps.
-Do not invent emergencies.
+Highlight pending tasks and blockers.
 
 OPPORTUNITY RADAR
-Suggest up to 3 useful opportunities, ideas or improvements
-related to the supplied goals and context.
-Clearly label suggestions as ideas, not discovered events.
+Suggest up to 3 useful opportunities.
 
 NEXT MOVE
-Give one specific, achievable action the user can take now.
+Give one specific achievable action.
 
 Keep the response useful, realistic and easy to scan.
-Avoid generic filler and avoid making up personal information.
 Mode: {data.mode}
 """
 
@@ -346,37 +340,22 @@ def create_task(data: TaskCreate):
 def complete_task(task_id: int):
 
     for task in tasks:
-
         if task["id"] == task_id:
-
             task["completed"] = not task["completed"]
-
             return task
 
-    raise HTTPException(
-        status_code=404,
-        detail="Task not found"
-    )
+    raise HTTPException(status_code=404, detail="Task not found")
 
 
 @app.delete("/tasks/{task_id}")
 def delete_task(task_id: int):
 
     for index, task in enumerate(tasks):
-
         if task["id"] == task_id:
-
             tasks.pop(index)
+            return {"success": True, "message": "Task deleted"}
 
-            return {
-                "success": True,
-                "message": "Task deleted"
-            }
-
-    raise HTTPException(
-        status_code=404,
-        detail="Task not found"
-    )
+    raise HTTPException(status_code=404, detail="Task not found")
 
 
 # -------------------------
@@ -395,7 +374,7 @@ Rules:
 - Keep each task short.
 - Prioritize practical actions.
 - Do not claim any task is completed.
-- Avoid repeating the same idea.
+- Avoid repeating ideas.
 """
 
     return {
