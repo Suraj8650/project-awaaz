@@ -1,98 +1,490 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0d">
-<title>Awaaz — Your world, in context.</title>
+<meta name="theme-color" content="#080912">
+<title>AWAaz — Intelligence in Context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090b0d;--panel:#101416;--panel2:#14191a;--line:rgba(235,242,221,.09);--text:#f2f3ed;--muted:#858d89;--lime:#d6f77a;--gold:#d6b783;--font:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
-body:before{content:'';position:fixed;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 4%,rgba(176,198,103,.09),transparent 35%),radial-gradient(ellipse at 4% 60%,rgba(107,133,126,.05),transparent 30%);pointer-events:none}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:1px solid var(--lime);outline-offset:3px}
-.shell{display:grid;grid-template-columns:78px minmax(0,1fr);min-height:100vh}.rail{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);background:rgba(10,12,14,.86);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;padding:22px 12px;gap:27px;z-index:5}
-.brandmark{height:42px;width:42px;border-radius:14px;background:linear-gradient(135deg,#e5f9a9,#b5d35b);display:grid;place-items:center;color:#12170c;font:800 21px var(--display);letter-spacing:-2px;box-shadow:0 5px 24px #d6f77a12}
-.navstack{display:grid;gap:10px}.navbtn{height:43px;width:43px;border-radius:13px;border:1px solid transparent;background:transparent;color:#78817c;font-size:17px;transition:.2s}.navbtn:hover,.navbtn.selected{background:#1a201b;color:var(--lime);border-color:#d6f77a20}.railbottom{margin-top:auto}
-main{width:min(1440px,100%);margin:auto;padding:30px clamp(20px,5vw,74px) 100px}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}.wordmark{font:700 12px var(--display);letter-spacing:4px;color:#c6cbc2}.wordmark span{color:var(--gold)}.online{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#9ca39c;font-size:10px;letter-spacing:1.4px}.live-dot{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 11px #d6f77a88}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:center;gap:25px;margin-bottom:54px}.overline{font-size:10px;letter-spacing:3px;color:var(--lime);text-transform:uppercase;margin-bottom:20px}.headline{font:500 clamp(42px,6.5vw,83px)/1.03 var(--display);letter-spacing:-4.5px;margin:0}.headline .soft{color:#737b77}.hero-copy{color:var(--muted);font-size:14px;line-height:1.85;max-width:520px;margin:23px 0 0}.core{height:290px;display:grid;place-items:center;position:relative}.core-orbit{position:absolute;width:250px;height:98px;border:1px solid #d6f77a20;border-radius:50%;transform:rotate(-29deg)}.core-orbit.two{width:250px;height:98px;transform:rotate(40deg);border-color:#d6b78318}.core-orbit.three{width:222px;height:222px;border:1px dashed #d6f77a13}.core-globe{width:142px;height:142px;border-radius:50%;position:relative;background:radial-gradient(circle at 31% 25%,#f2ffd3 0,#d5f77a 8%,#95b850 19%,#43582a 39%,#1c2514 62%,#0c100a 75%);box-shadow:0 0 35px #d6f77a15,0 0 95px #d6f77a09;animation:breathe 5s ease-in-out infinite}.core-globe:after{content:'';position:absolute;inset:13px;border-radius:50%;border:1px solid #f0ffbd17;box-shadow:inset 8px 2px 25px #111a0b66}.core-label{position:absolute;bottom:6px;font-size:9px;color:#727b74;letter-spacing:2px;text-transform:uppercase}@keyframes breathe{50%{transform:translateY(-9px);filter:brightness(1.08)}}@keyframes orbit{to{transform:rotate(331deg)}}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sectionhead h2{margin:0;font-size:11px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;color:#b4bcb4}.sectionhead small{font-size:10px;color:#68716c;letter-spacing:1px}.switches{display:flex;gap:8px;margin-bottom:21px}.switch{border:1px solid var(--line);background:#0d1011;color:#858e87;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s}.switch.active{border-color:#d6f77a45;background:#d6f77a0c;color:var(--lime)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:34px}.tile{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(140deg,#151a18,#101314 68%);padding:20px;min-height:165px;transition:.25s}.tile:hover{transform:translateY(-3px);border-color:#d6f77a30}.tile:after{content:'';position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#d6f77a09,transparent 70%);right:-60px;bottom:-65px}.tile-icon{font-size:18px;color:var(--gold);margin-bottom:21px}.tile-tag{font-size:9px;letter-spacing:1.5px;color:#7e8981;text-transform:uppercase}.tile h3{font:600 15px var(--display);margin:7px 0}.tile p{font-size:11px;line-height:1.65;color:#808983;margin:0;max-width:250px}
-.chat{border:1px solid #d6f77a20;border-radius:21px;background:linear-gradient(135deg,#141a15,#101314 60%);padding:24px;position:relative;overflow:hidden}.chat:before{content:'';position:absolute;right:-100px;top:-140px;width:320px;height:320px;background:radial-gradient(circle,#d6f77a08,transparent 68%);pointer-events:none}.chat-head{position:relative}.chat-title{font:600 23px var(--display);letter-spacing:-.7px}.chat-desc{font-size:12px;color:#808982;margin-top:7px}.thread{position:relative;display:flex;flex-direction:column;gap:12px;max-height:370px;overflow:auto;margin:24px 0 14px}.bubble{max-width:85%;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.assistant{align-self:flex-start;background:#1b211d;border:1px solid #ffffff08;color:#e0e5db}.bubble.user{align-self:flex-end;background:var(--lime);color:#151a0d}.bubble.error{align-self:flex-start;background:#321c1b;color:#ffc4bb;border:1px solid #ff8a7b18}.composer{position:relative;display:flex;align-items:center;gap:8px;background:#0b0e0c;border:1px solid #333c32;border-radius:14px;padding:7px;transition:.2s}.composer:focus-within{border-color:#d6f77a40}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:150px;background:transparent;border:0;outline:0;color:#f4f6ee;padding:11px;font:13px var(--font)}.composer textarea::placeholder{color:#626a64}.send{height:42px;width:42px;flex:0 0 42px;border:0;border-radius:10px;background:var(--lime);color:#14190d;font-size:19px;transition:.2s}.send:hover{background:#f0ffbd}.send:disabled{opacity:.5;cursor:wait}.chatfoot{display:flex;justify-content:space-between;gap:12px;color:#626c65;font-size:9px;letter-spacing:.9px;margin-top:12px}.footer{text-align:center;color:#555e57;font-size:9px;letter-spacing:2px;margin-top:57px}
-@media(max-width:900px){.hero{grid-template-columns:1fr 240px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.shell{grid-template-columns:58px minmax(0,1fr)}.rail{padding:17px 6px;gap:21px}.brandmark{width:38px;height:38px}.navbtn{width:42px;height:42px}.main{padding:21px 15px 85px}.topline{margin-bottom:35px}.wordmark{font-size:10px;letter-spacing:2px}.online{font-size:9px;padding:8px 9px}.hero{grid-template-columns:1fr;gap:0}.headline{font-size:50px;letter-spacing:-3px}.hero-copy{font-size:12px;margin-top:17px}.core{height:218px}.core-globe{width:112px;height:112px}.core-orbit{width:200px;height:75px}.core-orbit.three{width:188px;height:188px}.cards{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:15px;min-height:150px}.tile h3{font-size:13px}.tile p{font-size:10px}.chat{padding:16px}.chat-title{font-size:20px}.bubble{max-width:96%;font-size:12px}.chatfoot{font-size:8px}.footer{margin-top:42px}}
+:root{
+ --bg:#080912;--panel:#111426;--panel2:#171a2d;
+ --line:rgba(255,255,255,.09);--text:#f5f4ff;
+ --muted:#9295aa;--purple:#a78bfa;--cyan:#67d9ed;
+ --pink:#f19bd2;--green:#9be6ba;--gold:#e9c78c;
+ --font:'DM Sans',sans-serif;--display:'Manrope',sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(ellipse at 10% 5%,#7955ff25,transparent 35%),
+ radial-gradient(ellipse at 90% 15%,#25b9df18,transparent 32%),
+ radial-gradient(ellipse at 75% 90%,#e45ca915,transparent 32%),
+ radial-gradient(ellipse at 10% 85%,#4dcf9d10,transparent 30%)
+}
+.aurora{position:fixed;z-index:-1;width:400px;height:400px;border-radius:50%;filter:blur(110px);opacity:.12;pointer-events:none;animation:float 15s ease-in-out infinite alternate}
+.aurora.one{background:#7955ff;top:-230px;left:15%}
+.aurora.two{background:#25b9df;right:-260px;top:25%}
+.aurora.three{background:#e45ca9;bottom:-280px;left:35%}
+@keyframes float{to{transform:translate(65px,50px) scale(1.2)}}
+@keyframes breathe{50%{transform:translateY(-9px) scale(1.025)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+.layout{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:100vh}
+.sidebar{
+ height:100vh;position:sticky;top:0;display:flex;flex-direction:column;
+ align-items:center;padding:21px 10px;gap:28px;
+ border-right:1px solid var(--line);background:#080912d9;
+ backdrop-filter:blur(24px);z-index:10
+}
+.logo{
+ width:43px;height:43px;display:grid;place-items:center;border-radius:15px;
+ font:800 22px var(--display);color:white;
+ background:linear-gradient(135deg,#8d73ff,#4fcce6 55%,#ee91c8);
+ box-shadow:0 0 30px #9274ff38
+}
+.nav{display:grid;gap:11px}
+.nav button{
+ width:43px;height:43px;border:1px solid transparent;border-radius:13px;
+ background:transparent;color:#83869d;font-size:19px;transition:.2s
+}
+.nav button:hover,.nav button.active{
+ color:white;background:linear-gradient(135deg,#a78bfa20,#67d9ed12);
+ border-color:#a78bfa35
+}
+.sidebar-bottom{margin-top:auto}
+main{width:min(1500px,100%);margin:auto;padding:27px clamp(19px,5vw,75px) 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:55px}
+.brand{font:800 13px var(--display);letter-spacing:4px}
+.brand span,.gradient-text{
+ background:linear-gradient(95deg,#b39aff,#6fd8ed 48%,#e9a0d0 80%,#e9c78c);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.status{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#b3b5c6;font-size:10px;letter-spacing:1.3px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:25px;margin-bottom:50px}
+.eyebrow{color:#b9a6ff;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+h1{font:600 clamp(43px,6.2vw,82px)/1.08 var(--display);letter-spacing:-4px;margin:0}
+.hero-copy{color:var(--muted);font-size:14px;line-height:1.9;max-width:530px;margin:22px 0 0}
+.orb-area{height:300px;display:grid;place-items:center;position:relative}
+.orb{
+ height:150px;width:150px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 30% 25%,#fff 0%,#c5b3ff 5%,#8a6eff 18%,#4965ad 38%,#17203d 63%,#0a0c18 76%);
+ box-shadow:0 0 45px #9274ff38,0 0 100px #57cde71a,inset -18px -20px 35px #050713;
+ animation:breathe 5s ease-in-out infinite
+}
+.orb:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #b49aff55;box-shadow:0 0 30px #8e78ff18}
+.orbit{position:absolute;width:265px;height:105px;border:1px solid #a78bfa35;border-radius:50%;transform:rotate(-31deg);animation:rotate 20s linear infinite}
+.orbit.two{width:265px;height:105px;border-color:#67d9ed30;transform:rotate(42deg);animation-direction:reverse}
+.orbit.three{width:235px;height:235px;border:1px dashed #f19bd22b}
+.orb-label{position:absolute;bottom:4px;font-size:9px;letter-spacing:3px;color:#8f92ab}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.section-title h2{font:600 13px var(--display);letter-spacing:1.4px;text-transform:uppercase;color:#c4c5d4;margin:0}
+.section-title small{color:#85889f;font-size:10px;letter-spacing:1px}
+.mode-switch{display:flex;gap:9px;margin-bottom:20px}
+.mode-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#111322;border-radius:12px;padding:12px 17px;color:#a0a2b4;font-size:12px;transition:.2s}
+.mode-btn.active{color:white;border-color:#a78bfa70;background:linear-gradient(110deg,#a78bfa20,#67d9ed0c);box-shadow:0 0 24px #9274ff0c}
+.mode-icon{font-size:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:30px}
+.feature{
+ position:relative;min-height:174px;padding:20px;overflow:hidden;
+ border:1px solid var(--line);border-radius:17px;
+ background:linear-gradient(145deg,#171a2b,#10121e 75%);
+ transition:.25s;cursor:pointer
+}
+.feature:hover{transform:translateY(-4px);border-color:#a78bfa55;box-shadow:0 14px 35px #0004}
+.feature:after{content:"";position:absolute;width:150px;height:150px;right:-75px;bottom:-85px;border-radius:50%;background:var(--glow);opacity:.13;filter:blur(40px)}
+.feature-icon{font-size:21px;margin-bottom:21px;color:var(--accent)}
+.feature-tag{color:#9093aa;font-size:9px;letter-spacing:1.7px}
+.feature h3{font:700 15px var(--display);margin:8px 0}
+.feature p{color:#9295aa;font-size:11px;line-height:1.7;margin:0;max-width:260px}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:15px;align-items:start;margin-top:20px}
+.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#15182a,#10121e);padding:21px;min-width:0}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.panel-heading h2{font:700 19px var(--display);margin:0}
+.panel-sub{color:#8f92a7;font-size:11px;line-height:1.7}
+.chat-thread{height:260px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:15px 0;margin-top:10px}
+.bubble{max-width:88%;padding:12px 15px;border-radius:14px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.ai{align-self:flex-start;background:#202337;border:1px solid #ffffff08}
+.bubble.user{align-self:flex-end;color:#10101c;background:linear-gradient(100deg,#bca5ff,#82dced)}
+.bubble.error{align-self:flex-start;color:#ffc2c2;background:#361e2a;border:1px solid #f19bd230}
+.composer{display:flex;gap:8px;align-items:center;border:1px solid #45445e;border-radius:14px;padding:7px;background:#0b0d18}
+.composer:focus-within{border-color:#a78bfa88}
+.composer textarea{min-width:0;flex:1;min-height:43px;max-height:130px;resize:vertical;padding:11px;background:transparent;border:0;outline:0;color:white;font-size:12px}
+.composer textarea::placeholder{color:#73768c}
+.send{width:43px;height:43px;border:0;border-radius:11px;background:linear-gradient(135deg,#b39aff,#69d9ed);color:#10101a;font-size:20px;font-weight:700}
+.send:disabled{opacity:.5;cursor:wait}
+.chat-foot{display:flex;justify-content:space-between;gap:10px;color:#777b91;font-size:9px;margin-top:12px;letter-spacing:.7px}
+.action-list{display:grid;gap:9px;margin-top:16px}
+.action-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#171a2b;text-align:left;font-size:11px;transition:.2s}
+.action-btn:hover{border-color:#a78bfa70;background:#1c2034}
+.action-btn span:last-child{color:#b49aff;font-size:16px}
+.task-input{display:flex;gap:7px;margin-top:16px}
+.task-input input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0b0d18;color:white;font-size:11px}
+.task-input button{padding:0 13px;border:0;border-radius:10px;color:#11121d;background:linear-gradient(135deg,#b39aff,#69d9ed);font-weight:700}
+.task-list{display:grid;gap:8px;margin-top:13px}
+.task{display:flex;align-items:center;gap:9px;padding:10px;border-radius:10px;background:#0e1120;font-size:11px}
+.task input{accent-color:#a78bfa}
+.task.done span{text-decoration:line-through;color:#777b91}
+.task small{margin-left:auto;color:#9295aa;font-size:9px}
+.output{margin-top:15px;padding:15px;border:1px solid #a78bfa30;border-radius:13px;background:#111425;color:#d4d5e5;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
+.hidden{display:none!important}
+.footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#6e7288;font-size:9px;letter-spacing:1.5px}
+
+@media(max-width:950px){.hero{grid-template-columns:1fr 260px}.workspace{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .layout{grid-template-columns:57px minmax(0,1fr)}
+ .sidebar{padding:16px 6px;gap:22px}
+ .logo{width:38px;height:38px}
+ .nav button{width:42px;height:42px}
+ main{padding:20px 14px 65px}
+ .topbar{margin-bottom:37px}
+ .hero{grid-template-columns:1fr;gap:0;margin-bottom:35px}
+ h1{font-size:49px;letter-spacing:-3px}
+ .hero-copy{font-size:12px}
+ .orb-area{height:220px}
+ .orb{width:112px;height:112px}
+ .orbit{width:205px;height:80px}
+ .orbit.three{width:190px;height:190px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .feature{padding:14px;min-height:160px}
+ .feature h3{font-size:13px}
+ .feature p{font-size:10px}
+ .panel{padding:15px}
+ .chat-thread{height:235px}
+ .footer{font-size:8px;flex-direction:column}
+}
+@media(max-width:380px){h1{font-size:42px}.feature-grid{grid-template-columns:1fr}.mode-btn{padding:10px 12px}}
 </style>
 </head>
+
 <body>
-<div class="shell">
- <aside class="rail">
-  <div class="brandmark">A</div>
-  <nav class="navstack" aria-label="Workspace navigation">
-   <button class="navbtn selected" title="Home" onclick="home()">⌂</button>
-   <button class="navbtn" title="AI Chat" onclick="openChat()">◈</button>
-   <button class="navbtn" title="Personal mode" onclick="setMode('personal')">◉</button>
-   <button class="navbtn" title="Business mode" onclick="setMode('business')">◇</button>
-  </nav>
-  <div class="railbottom"><button class="navbtn" title="Check connection" onclick="checkHealth()">⌁</button></div>
- </aside>
- <main class="main">
-  <header class="topline"><div class="wordmark">PROJECT <span>AWAAZ</span></div><div class="online"><span class="live-dot" id="statusDot"></span><span id="statusText">READY</span></div></header>
-  <section class="hero">
-   <div><div class="overline">PERSONAL INTELLIGENCE / 01</div><h1 class="headline">Your world,<br><span class="soft">in context.</span></h1><p class="hero-copy" id="heroCopy">A quieter kind of intelligence. Think clearly, plan what matters, and make sense of what’s moving around you.</p></div>
-   <div class="core" aria-label="Animated Awaaz intelligence core"><div class="core-orbit"></div><div class="core-orbit two"></div><div class="core-orbit three"></div><div class="core-globe"></div><div class="core-label">AWAaz intelligence core</div></div>
-  </section>
-  <section>
-   <div class="sectionhead"><h2>Your workspace</h2><small id="modeLabel">PERSONAL / SPACE</small></div>
-   <div class="switches"><button class="switch active" id="personalBtn" onclick="setMode('personal')">◉ Personal</button><button class="switch" id="businessBtn" onclick="setMode('business')">◇ Business</button></div>
-   <div class="cards">
-    <article class="tile"><div class="tile-icon">◷</div><div class="tile-tag">Daily direction</div><h3>Find your next step</h3><p>Turn a busy day into a clear set of priorities.</p></article>
-    <article class="tile"><div class="tile-icon">✳</div><div class="tile-tag">Signal & context</div><h3>See what matters</h3><p>Explore ideas, patterns, and questions worth attention.</p></article>
-    <article class="tile"><div class="tile-icon">↗</div><div class="tile-tag">Forward thinking</div><h3>Move an idea forward</h3><p>Shape a thought into something practical and actionable.</p></article>
+<div class="aurora one"></div>
+<div class="aurora two"></div>
+<div class="aurora three"></div>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">A</div>
+ <nav class="nav" aria-label="Workspace navigation">
+  <button class="active" title="Home" onclick="goHome()">⌂</button>
+  <button title="AI Conversation" onclick="openChat()">◈</button>
+  <button title="Personal Intelligence" onclick="setMode('personal')">◎</button>
+  <button title="Business Intelligence" onclick="setMode('business')">◇</button>
+  <button title="Tasks" onclick="openTasks()">☷</button>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="nav"><button title="Check backend" onclick="checkHealth()">⌁</button></div>
+ </div>
+</aside>
+
+<main>
+<header class="topbar">
+ <div class="brand">PROJECT <span>AWAAZ</span></div>
+ <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">CONNECTING</span></div>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">THE NEXT GENERATION OF INTELLIGENCE</div>
+  <h1>Your world,<br><span class="gradient-text">in context.</span></h1>
+  <p class="hero-copy" id="heroCopy">One intelligent space to understand what matters, organize your priorities, and move forward with clarity. Personal life and business — connected through one AI core.</p>
+ </div>
+ <div class="orb-area">
+  <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+  <div class="orb"></div><div class="orb-label">AWAAZ INTELLIGENCE CORE</div>
+ </div>
+</section>
+
+<section>
+ <div class="section-title"><h2>Your intelligence space</h2><small id="modeLabel">PERSONAL EXPERIENCE</small></div>
+ <div class="mode-switch">
+  <button class="mode-btn active" id="personalBtn" onclick="setMode('personal')">◎ Personal</button>
+  <button class="mode-btn" id="businessBtn" onclick="setMode('business')">◇ Business</button>
+ </div>
+ <div class="feature-grid" id="featureGrid"></div>
+</section>
+
+<section class="workspace">
+ <div class="panel" id="chatPanel">
+  <div class="panel-heading"><h2>Talk to Awaaz</h2><span class="gradient-text">✦ AI CORE</span></div>
+  <div class="panel-sub" id="chatDescription">Your Personal Intelligence assistant. Ask a question, explore an idea, or plan your next move.</div>
+  <div class="chat-thread" id="messages">
+   <div class="bubble ai">Welcome to Awaaz. I'm ready to help you think clearly, organize priorities, and explore what matters.</div>
+  </div>
+  <div class="composer">
+   <textarea id="prompt" rows="1" placeholder="Ask Awaaz anything..." onkeydown="onInputKey(event)"></textarea>
+   <button class="send" id="sendBtn" onclick="sendMessage()" aria-label="Send">↑</button>
+  </div>
+  <div class="chat-foot"><span id="modeHint">PERSONAL INTELLIGENCE</span><span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span></div>
+ </div>
+
+ <div class="panel" id="toolsPanel">
+  <div class="panel-heading"><h2 id="toolsTitle">Your daily tools</h2><span class="gradient-text">✧</span></div>
+  <div class="panel-sub" id="toolsDescription">Turn information into practical next steps.</div>
+  <div class="action-list" id="actionList"></div>
+  <div id="resultArea" class="hidden"><div class="output" id="resultOutput"></div></div>
+
+  <div id="taskSection">
+   <div class="panel-heading" style="margin-top:24px">
+    <h2 style="font-size:15px">Tasks & priorities</h2>
+    <small id="taskCount" style="color:#9295aa">0 tasks</small>
    </div>
-  </section>
-  <section class="chat" id="chat">
-   <div class="chat-head"><div class="overline">AWAAZ / CONVERSATION</div><div class="chat-title">What’s on your mind?</div><div class="chat-desc">Start with a thought. We’ll work through it together.</div></div>
-   <div class="thread" id="messages"><div class="bubble assistant">I’m Awaaz. Ask me a question, explore an idea, or tell me what you’re trying to figure out.</div></div>
-   <div class="composer"><textarea id="prompt" rows="1" placeholder="Message Awaaz…" onkeydown="onInputKey(event)"></textarea><button class="send" id="sendBtn" aria-label="Send message" onclick="sendMessage()">↑</button></div>
-   <div class="chatfoot"><span id="modeHint">PERSONAL CONTEXT</span><span>ENTER TO SEND · SHIFT + ENTER FOR LINE BREAK</span></div>
-  </section>
-  <div class="footer">PROJECT AWAAZ · INTELLIGENCE, IN CONTEXT</div>
- </main>
+   <div class="task-input">
+    <input id="taskInput" type="text" maxlength="300" placeholder="Add a task...">
+    <button onclick="addTask()">Add</button>
+   </div>
+   <div class="task-list" id="taskList"><div class="panel-sub">Loading tasks...</div></div>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <span>PROJECT AWAAZ · INTELLIGENCE IN CONTEXT</span>
+ <span>ONE PLATFORM · TWO INTELLIGENCE EXPERIENCES</span>
+</footer>
+</main>
 </div>
+
 <script>
-const API_BASE = 'https://awaaz-backend-j68d.onrender.com';
-const CHAT_ENDPOINT = API_BASE + '/chat';
-let currentMode = 'personal';
-let busy = false;
+const API_BASE="https://awaaz-backend-j68d.onrender.com";
+let currentMode="personal";
+let busy=false;
+
+const features={
+ personal:[
+  {icon:"◷",tag:"DAILY INTELLIGENCE",title:"Daily Briefing",description:"Get a practical overview of your priorities and next steps.",action:"briefing",accent:"#b49aff",glow:"#9274ff"},
+  {icon:"◎",tag:"LIFE RADAR",title:"See the bigger picture",description:"Explore goals, focus areas, blockers and useful opportunities.",action:"radar",accent:"#67d9ed",glow:"#46c9e8"},
+  {icon:"↗",tag:"PERSONAL PLANNING",title:"Move forward",description:"Turn your thoughts into achievable actions and plans.",action:"chat",accent:"#f19bd2",glow:"#e65ca9"}
+ ],
+ business:[
+  {icon:"⌘",tag:"BUSINESS INTELLIGENCE",title:"Business Strategy",description:"Explore decisions, priorities, planning and business direction.",action:"chat",accent:"#b49aff",glow:"#9274ff"},
+  {icon:"◈",tag:"OPPORTUNITY RADAR",title:"Find your next move",description:"Generate ideas and identify possible growth opportunities.",action:"radar",accent:"#67d9ed",glow:"#46c9e8"},
+  {icon:"▤",tag:"OPERATIONS",title:"Tasks & execution",description:"Organize business priorities and practical next steps.",action:"tasks",accent:"#e9c78c",glow:"#e9c78c"}
+ ]
+};
+
+function renderFeatures(){
+ const grid=document.getElementById("featureGrid");
+ grid.replaceChildren();
+ features[currentMode].forEach(item=>{
+  const card=document.createElement("article");
+  card.className="feature";
+  card.style.setProperty("--accent",item.accent);
+  card.style.setProperty("--glow",item.glow);
+  const icon=document.createElement("div");icon.className="feature-icon";icon.textContent=item.icon;
+  const tag=document.createElement("div");tag.className="feature-tag";tag.textContent=item.tag;
+  const title=document.createElement("h3");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.description;
+  card.append(icon,tag,title,desc);
+  card.addEventListener("click",()=>{
+   if(item.action==="briefing")getBriefing();
+   if(item.action==="radar")getRadar();
+   if(item.action==="chat")openChat();
+   if(item.action==="tasks")openTasks();
+  });
+  grid.appendChild(card);
+ });
+}
 
 function setMode(mode){
+ if(!["personal","business"].includes(mode))return;
  currentMode=mode;
- document.getElementById('personalBtn').classList.toggle('active',mode==='personal');
- document.getElementById('businessBtn').classList.toggle('active',mode==='business');
- document.getElementById('modeLabel').textContent=mode.toUpperCase()+' / SPACE';
- document.getElementById('modeHint').textContent=mode.toUpperCase()+' CONTEXT';
- document.getElementById('heroCopy').textContent=mode==='business'?'Think strategically. Explore opportunities, examine challenges, and develop ideas into practical plans.':'A quieter kind of intelligence. Think clearly, plan what matters, and make sense of what’s moving around you.';
+ document.getElementById("personalBtn").classList.toggle("active",mode==="personal");
+ document.getElementById("businessBtn").classList.toggle("active",mode==="business");
+ document.getElementById("modeLabel").textContent=mode==="personal"?"PERSONAL EXPERIENCE":"BUSINESS EXPERIENCE";
+ document.getElementById("modeHint").textContent=mode.toUpperCase()+" INTELLIGENCE";
+ document.getElementById("heroCopy").textContent=mode==="business"
+  ?"A clearer way to think about business. Explore strategy, understand challenges, organize operations, and turn ideas into practical plans."
+  :"One intelligent space to understand what matters, organize your priorities, and move forward with clarity. Your personal life, in context.";
+ document.getElementById("chatDescription").textContent=mode==="business"
+  ?"Your Business Intelligence assistant. Explore strategy, operations, decisions and opportunities."
+  :"Your Personal Intelligence assistant. Ask a question, explore an idea, or plan your next move.";
+ document.getElementById("toolsTitle").textContent=mode==="business"?"Your business tools":"Your daily tools";
+ document.getElementById("toolsDescription").textContent=mode==="business"
+  ?"Explore business ideas, priorities and practical execution."
+  :"Turn information into practical next steps.";
+ renderFeatures();
 }
-function home(){window.scrollTo({top:0,behavior:'smooth'});}
-function openChat(){document.getElementById('chat').scrollIntoView({behavior:'smooth'});document.getElementById('prompt').focus();}
-function onInputKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
-function addMessage(text,type='assistant'){
- const thread=document.getElementById('messages');const el=document.createElement('div');el.className='bubble '+type;el.textContent=text;thread.appendChild(el);thread.scrollTop=thread.scrollHeight;return el;
+
+function setStatus(text,ok=true){
+ document.getElementById("statusText").textContent=text;
+ document.getElementById("statusDot").style.background=ok?"var(--green)":"#ff777e";
+ document.getElementById("statusDot").style.boxShadow=ok?"0 0 12px var(--green)":"0 0 12px #ff777e";
 }
-function setStatus(text,ok=true){document.getElementById('statusText').textContent=text;document.getElementById('statusDot').style.background=ok?'var(--lime)':'#ff766d';}
+
+function addMessage(text,type="ai"){
+ const thread=document.getElementById("messages");
+ const el=document.createElement("div");
+ el.className="bubble "+type;
+ el.textContent=text;
+ thread.appendChild(el);
+ thread.scrollTop=thread.scrollHeight;
+ return el;
+}
+
+function onInputKey(event){
+ if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendMessage()}
+}
+
+async function apiRequest(path,options={}){
+ const response=await fetch(API_BASE+path,{
+  ...options,
+  headers:{"Content-Type":"application/json",...(options.headers||{})}
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.detail||data.message||"HTTP "+response.status);
+ return data;
+}
+
 async function sendMessage(){
- if(busy)return;const input=document.getElementById('prompt');const text=input.value.trim();if(!text)return;
- input.value='';addMessage(text,'user');busy=true;const btn=document.getElementById('sendBtn');btn.disabled=true;setStatus('THINKING');const loading=addMessage('Thinking…','assistant');
+ if(busy)return;
+ const input=document.getElementById("prompt");
+ const message=input.value.trim();
+ if(!message)return;
+ input.value="";
+ addMessage(message,"user");
+ busy=true;
+ const button=document.getElementById("sendBtn");
+ button.disabled=true;
+ setStatus("THINKING");
+ const loading=addMessage("Awaaz is thinking...","ai");
  try{
-  const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
-  const data=await response.json().catch(()=>({}));loading.remove();
-  if(!response.ok)throw new Error(data.detail||data.message||('HTTP '+response.status));
-  const reply=data.response??data.reply??data.message??data.output??data.answer;
-  if(typeof reply==='string'&&reply.trim())addMessage(reply,'assistant');else addMessage('Server replied, but the response format was unexpected.','error');
-  setStatus('CONNECTED',true);
- }catch(err){loading.remove();addMessage('Could not connect: '+err.message+'\nPlease check the backend deployment and chat endpoint.','error');setStatus('CONNECTION ISSUE',false);}
- finally{busy=false;btn.disabled=false;input.focus();}
+  const data=await apiRequest("/chat",{
+   method:"POST",
+   body:JSON.stringify({message,mode:currentMode})
+  });
+  loading.remove();
+  if(typeof data.response==="string"&&data.response.trim()){
+   addMessage(data.response,"ai");setStatus("CONNECTED",true);
+  }else{
+   addMessage("The server returned an unexpected response.","error");setStatus("CHECK RESPONSE",false);
+  }
+ }catch(error){
+  loading.remove();
+  addMessage("Connection error: "+error.message,"error");
+  setStatus("CONNECTION ISSUE",false);
+ }finally{
+  busy=false;button.disabled=false;input.focus();
+ }
 }
-async function checkHealth(){setStatus('CHECKING');try{const res=await fetch(API_BASE+'/health');const data=await res.json();if(!res.ok)throw new Error('HTTP '+res.status);setStatus('BACKEND OK',true);addMessage('Backend health check passed. '+JSON.stringify(data),'assistant');}catch(e){setStatus('OFFLINE',false);addMessage('Health check failed: '+e.message,'error');}}
+
+function showResult(title,text){
+ document.getElementById("resultArea").classList.remove("hidden");
+ document.getElementById("resultOutput").textContent=title+"\n\n"+text;
+}
+
+async function getBriefing(){
+ if(currentMode!=="personal"){
+  showResult("Business briefing","The existing /briefing endpoint is personal-only. Use Business Intelligence chat or Business Life Radar for a business-focused report.");
+  return;
+ }
+ setStatus("GENERATING");
+ try{
+  const data=await apiRequest("/briefing");
+  showResult("YOUR DAILY BRIEFING",data.briefing||"No briefing returned.");
+  setStatus("CONNECTED",true);
+ }catch(error){
+  showResult("BRIEFING ERROR",error.message);setStatus("CONNECTION ISSUE",false);
+ }
+}
+
+async function getRadar(){
+ setStatus("GENERATING");
+ const context=currentMode==="business"
+  ?"Generate a business opportunity and strategy radar. Identify useful priorities, possible blockers and practical growth ideas."
+  :"Generate a personal life radar. Identify useful priorities, goals, possible blockers and practical next steps.";
+ try{
+  const data=await apiRequest("/life-radar",{
+   method:"POST",
+   body:JSON.stringify({goals:[],context,mode:currentMode})
+  });
+  showResult(currentMode==="business"?"BUSINESS OPPORTUNITY RADAR":"PERSONAL LIFE RADAR",data.radar||"No report returned.");
+  setStatus("CONNECTED",true);
+ }catch(error){
+  showResult("RADAR ERROR",error.message);setStatus("CONNECTION ISSUE",false);
+ }
+}
+
+async function loadTasks(){
+ try{
+  const data=await apiRequest("/tasks");
+  renderTasks(data.tasks||[]);
+ }catch(error){
+  document.getElementById("taskList").textContent="Could not load tasks: "+error.message;
+ }
+}
+
+function renderTasks(tasks){
+ const list=document.getElementById("taskList");
+ list.replaceChildren();
+ document.getElementById("taskCount").textContent=tasks.length+" tasks";
+ if(!tasks.length){
+  const empty=document.createElement("div");
+  empty.className="panel-sub";
+  empty.textContent="No tasks yet. Add your first priority above.";
+  list.appendChild(empty);return;
+ }
+ tasks.forEach(task=>{
+  const row=document.createElement("div");row.className="task"+(task.completed?" done":"");
+  const check=document.createElement("input");check.type="checkbox";check.checked=!!task.completed;
+  check.addEventListener("change",()=>toggleTask(task.id));
+  const title=document.createElement("span");title.textContent=task.title;
+  const priority=document.createElement("small");priority.textContent=task.priority||"medium";
+  row.append(check,title,priority);list.appendChild(row);
+ });
+}
+
+async function addTask(){
+ const input=document.getElementById("taskInput");
+ const title=input.value.trim();if(!title)return;
+ try{
+  await apiRequest("/tasks",{method:"POST",body:JSON.stringify({title,priority:"medium"})});
+  input.value="";await loadTasks();
+ }catch(error){alert("Could not add task: "+error.message)}
+}
+
+async function toggleTask(id){
+ try{await apiRequest("/tasks/"+id,{method:"PATCH"});await loadTasks()}
+ catch(error){alert("Could not update task: "+error.message)}
+}
+
+function openTasks(){
+ document.getElementById("toolsPanel").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("taskInput").focus();
+}
+function openChat(){
+ document.getElementById("chatPanel").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("prompt").focus();
+}
+function goHome(){window.scrollTo({top:0,behavior:"smooth"})}
+
+async function checkHealth(){
+ setStatus("CHECKING");
+ try{
+  const data=await apiRequest("/health");
+  if(data.api_configured)setStatus("BACKEND ONLINE",true);
+  else setStatus("API NOT CONFIGURED",false);
+ }catch(error){setStatus("BACKEND OFFLINE",false)}
+}
+
+document.getElementById("taskInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter")addTask();
+});
+
+renderFeatures();
+checkHealth();
+loadTasks();
 </script>
 </body>
 </html>
