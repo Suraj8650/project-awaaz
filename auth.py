@@ -22,7 +22,7 @@ ACCESS_TOKEN_MINUTES = 30
 
 # Local SQLite database.
 # For permanent data on Render, mount a persistent disk at /var/data.
-DB_PATH = os.getenv("AWAaz_DB_PATH", "awaaz.db")
+DB_PATH = os.getenv("AWAAZ_DB_PATH", "awaaz.db")
 password_hash = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
 
