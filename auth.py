@@ -27,11 +27,20 @@ password_hash = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
 
 
+from contextlib import contextmanager
+
+@contextmanager
 def get_db():
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
-    return connection
-
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 def init_auth_db():
     Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
