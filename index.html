@@ -1,36 +1,36 @@
 
 
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWAaz | Intelligence Beyond AI</title>
+<meta name="theme-color" content="#050611">
+<title>Project Awaaz | Intelligence Beyond AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
   --bg:#050611;
-  --panel:rgba(15,19,39,.78);
-  --line:rgba(130,155,255,.15);
-  --cyan:#27e9ff;
+  --panel:#10162b;
+  --cyan:#28eaff;
   --blue:#5684ff;
   --purple:#a65cff;
   --pink:#ff45b8;
   --orange:#ff7955;
   --green:#52f5c0;
+  --line:rgba(130,155,255,.17);
 }
 
-*{box-sizing:border-box}
+* {box-sizing:border-box}
+
 body {
   margin:0;
   color:#f4f6ff;
   background:var(--bg);
-  font-family:Inter, sans-serif;
+  font-family:Inter,sans-serif;
   overflow-x:hidden;
 }
 
@@ -40,8 +40,8 @@ body:before {
   inset:0;
   z-index:-2;
   background:
-  radial-gradient(ellipse at 50% 20%,#19204a 0%,transparent 50%),
-  radial-gradient(ellipse at 10% 80%,#29113d 0%,transparent 45%),
+  radial-gradient(ellipse at 50% 15%,#19204a,transparent 52%),
+  radial-gradient(ellipse at 10% 80%,#29113d,transparent 45%),
   #050611;
 }
 
@@ -52,14 +52,17 @@ body:before {
   pointer-events:none;
 }
 
+button {font-family:inherit}
+
 .nav {
-  height:76px;
+  min-height:72px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 5%;
+  gap:12px;
+  padding:12px 5%;
   border-bottom:1px solid var(--line);
-  background:rgba(5,6,17,.8);
+  background:rgba(5,6,17,.85);
   backdrop-filter:blur(20px);
 }
 
@@ -82,13 +85,14 @@ body:before {
 
 .status {
   color:var(--green);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:1px;
 }
 
 .dot {
   display:inline-block;
-  height:7px;width:7px;
+  height:7px;
+  width:7px;
   border-radius:50%;
   background:var(--green);
   box-shadow:0 0 12px var(--green);
@@ -97,7 +101,7 @@ body:before {
 
 .mode {
   display:flex;
-  gap:7px;
+  gap:5px;
   padding:5px;
   background:#10142a;
   border:1px solid var(--line);
@@ -106,11 +110,12 @@ body:before {
 
 .mode button {
   border:0;
-  padding:9px 16px;
+  padding:9px 13px;
   border-radius:25px;
   background:transparent;
   color:#929ab8;
   cursor:pointer;
+  font-size:11px;
 }
 
 .mode button.active {
@@ -119,36 +124,41 @@ body:before {
 }
 
 main {
-  max-width:1500px;
-  padding:30px 4%;
+  max-width:1450px;
+  padding:25px 4%;
   margin:auto;
 }
 
 .hero {
   text-align:center;
-  padding:35px 0 5px;
+  padding:30px 0 0;
 }
 
 .eyebrow {
   color:var(--cyan);
   font-size:10px;
   letter-spacing:5px;
-  text-transform:uppercase;
 }
 
 h1 {
-  font-size:clamp(32px,5vw,64px);
+  font-size:clamp(32px,5vw,62px);
   letter-spacing:-3px;
   margin:15px 0;
-  font-weight:800;
 }
 
 .gradient {
-  background:linear-gradient(90deg,#31eaff,#8b68ff,#ff4cb5,#ff9855,#36f5d0);
+  background:linear-gradient(
+    90deg,#31eaff,#8b68ff,#ff4cb5,#ff9855,#36f5d0
+  );
   background-size:300% 300%;
   background-clip:text;
   color:transparent;
   animation:rainbow 7s ease infinite;
+}
+
+@keyframes rainbow {
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
 }
 
 .subtitle {
@@ -157,16 +167,11 @@ h1 {
   line-height:1.8;
 }
 
-@keyframes rainbow {
-  0%,100%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-}
-
-/* INTELLIGENCE CORE */
+/* CORE */
 
 .core-area {
   position:relative;
-  height:380px;
+  height:390px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -177,10 +182,11 @@ h1 {
   position:absolute;
   width:310px;
   height:310px;
-  border:1px solid rgba(64,221,255,.25);
+  border:1px solid rgba(64,221,255,.3);
   border-radius:50%;
   box-shadow:0 0 45px #346bff22,inset 0 0 45px #346bff11;
   animation:spin 24s linear infinite;
+  pointer-events:none;
 }
 
 .orbit:before,.orbit:after {
@@ -193,24 +199,40 @@ h1 {
 
 .orbit:after {
   inset:55px;
-  border-color:rgba(255,65,171,.4);
+  border-color:rgba(255,65,171,.5);
   animation:spin 13s linear infinite reverse;
 }
 
-@keyframes spin {to{transform:rotate(360deg)}}
+@keyframes spin {
+  to{transform:rotate(360deg)}
+}
+
+.core-launch {
+  position:relative;
+  z-index:5;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
 
 .core {
+  display:block;
   width:165px;
   height:165px;
   border-radius:50%;
   position:relative;
   background:
-    radial-gradient(circle at 35% 30%,#fff 0%,#70edff 5%,#487cff 24%,#7134c9 48%,#160c37 72%);
+    radial-gradient(circle at 35% 30%,
+    #fff 0%,#70edff 5%,#487cff 24%,
+    #7134c9 48%,#160c37 72%);
   box-shadow:
     0 0 35px #38dcff,
     0 0 85px #6d4dff88,
     0 0 145px #ff36c555;
   animation:pulse 4s ease-in-out infinite;
+  transition:.3s;
 }
 
 .core:before {
@@ -234,6 +256,28 @@ h1 {
   box-shadow:inset 0 0 30px #50cfff77;
 }
 
+.core-launch:hover .core {
+  transform:scale(1.1);
+  filter:brightness(1.25);
+}
+
+.core-launch:active .core {
+  transform:scale(.94);
+}
+
+.core.listening {
+  animation:pulse 1.2s ease-in-out infinite;
+  box-shadow:
+    0 0 45px #39eaff,
+    0 0 110px #a65cff,
+    0 0 170px #ff45b8;
+}
+
+.core.speaking {
+  animation:pulse .7s ease-in-out infinite;
+  filter:brightness(1.4);
+}
+
 @keyframes pulse {
   0%,100%{transform:scale(.96)}
   50%{transform:scale(1.05)}
@@ -241,19 +285,28 @@ h1 {
 
 .core-label {
   position:absolute;
-  bottom:10px;
+  bottom:8px;
   text-align:center;
   font-size:10px;
   color:#9eadd2;
   letter-spacing:4px;
+  pointer-events:none;
 }
 
 .core-label strong {
   display:block;
-  color:#fff;
+  color:white;
   font-size:15px;
   letter-spacing:5px;
   margin-bottom:7px;
+}
+
+.core-hint {
+  position:absolute;
+  bottom:-22px;
+  font-size:9px;
+  color:#7184ba;
+  letter-spacing:2px;
 }
 
 .floating {
@@ -266,6 +319,7 @@ h1 {
   border-radius:8px;
   backdrop-filter:blur(10px);
   animation:float 5s ease-in-out infinite;
+  pointer-events:none;
 }
 
 .f1{left:8%;top:25%}
@@ -281,10 +335,10 @@ h1 {
 /* DASHBOARD */
 
 .section-title {
-  font-size:12px;
+  font-size:11px;
   letter-spacing:2px;
   color:#8c9abc;
-  margin:24px 0 13px;
+  margin:22px 0 13px;
 }
 
 .grid {
@@ -294,10 +348,10 @@ h1 {
 }
 
 .panel {
-  background:linear-gradient(145deg,rgba(20,27,53,.9),rgba(9,12,28,.86));
+  background:linear-gradient(145deg,rgba(20,27,53,.92),rgba(9,12,28,.9));
   border:1px solid var(--line);
   border-radius:15px;
-  padding:19px;
+  padding:18px;
   position:relative;
   overflow:hidden;
   backdrop-filter:blur(15px);
@@ -311,12 +365,12 @@ h1 {
 }
 
 .metric-label {
-  font-size:11px;
+  font-size:10px;
   color:#8794b5;
 }
 
 .metric {
-  font-size:27px;
+  font-size:25px;
   font-weight:700;
   margin:13px 0 7px;
 }
@@ -327,7 +381,7 @@ h1 {
 }
 
 .visual {
-  height:65px;
+  height:55px;
   display:flex;
   align-items:end;
   gap:5px;
@@ -336,7 +390,6 @@ h1 {
 
 .bar {
   flex:1;
-  min-width:3px;
   border-radius:4px 4px 0 0;
   background:linear-gradient(to top,#6553ff,#2beaff);
   animation:bars 2s ease-in-out infinite alternate;
@@ -358,23 +411,27 @@ h1 {
 }
 
 .chart {
-  height:200px;
+  height:190px;
   width:100%;
 }
 
-.chart svg{width:100%;height:100%}
+.chart svg {
+  width:100%;
+  height:100%;
+}
 
 .activity {
   display:flex;
   align-items:center;
   gap:12px;
-  padding:13px 0;
+  padding:12px 0;
   border-bottom:1px solid #ffffff0c;
   font-size:11px;
 }
 
 .activity-icon {
-  width:32px;height:32px;
+  width:32px;
+  height:32px;
   display:grid;
   place-items:center;
   border-radius:9px;
@@ -387,12 +444,15 @@ h1 {
   margin-top:5px;
 }
 
+/* CONVERSATION */
+
 .chat-panel {
-  margin-top:17px;
-  border:1px solid #5c79ff44;
+  margin-top:20px;
+  border:1px solid #5c79ff55;
   background:linear-gradient(135deg,#11172c,#0c1021);
   border-radius:17px;
   overflow:hidden;
+  box-shadow:0 0 35px #506cff12;
 }
 
 .chat-head {
@@ -404,7 +464,7 @@ h1 {
 }
 
 .chat-head strong {
-  font-size:13px;
+  font-size:12px;
   letter-spacing:2px;
 }
 
@@ -414,19 +474,20 @@ h1 {
 }
 
 .messages {
-  height:220px;
+  height:250px;
   overflow-y:auto;
   padding:18px;
   display:flex;
   flex-direction:column;
   gap:12px;
+  scroll-behavior:smooth;
 }
 
 .message {
   padding:12px 15px;
-  max-width:85%;
+  max-width:88%;
   font-size:12px;
-  line-height:1.7;
+  line-height:1.8;
   border-radius:12px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
@@ -459,16 +520,26 @@ h1 {
   border-radius:10px;
   color:white;
   outline:none;
+  font-size:13px;
 }
 
-.chat-input button {
+.chat-input input:focus {
+  border-color:var(--cyan);
+}
+
+.action-btn {
   border:0;
-  padding:0 18px;
+  padding:0 17px;
   border-radius:10px;
   background:linear-gradient(120deg,#287eff,#a14aff,#ff4cae);
   color:white;
   font-weight:700;
   cursor:pointer;
+}
+
+.action-btn:disabled {
+  opacity:.5;
+  cursor:wait;
 }
 
 .quick {
@@ -488,6 +559,17 @@ h1 {
   cursor:pointer;
 }
 
+.voice-status {
+  display:none;
+  color:var(--cyan);
+  font-size:10px;
+  text-align:center;
+  padding:10px;
+  letter-spacing:2px;
+}
+
+.voice-status.show {display:block}
+
 .footer {
   text-align:center;
   padding:40px 10px 20px;
@@ -496,39 +578,40 @@ h1 {
   color:#586687;
 }
 
-button:disabled{opacity:.5;cursor:wait}
-
 @media(max-width:850px) {
   .grid{grid-template-columns:repeat(2,1fr)}
   .middle-grid{grid-template-columns:1fr}
   .core-area{height:340px}
   .floating{font-size:8px;padding:8px}
-  .f1{left:1%}.f2{right:1%}
-  .f3{left:2%}.f4{right:2%}
+  .f1{left:1%}
+  .f2{right:1%}
+  .f3{left:2%}
+  .f4{right:2%}
 }
 
 @media(max-width:500px) {
-  .nav{padding:0 15px;height:65px}
-  .logo{font-size:19px}
-  .status{font-size:9px}
-  .mode button{padding:8px 10px;font-size:10px}
+  .nav{padding:12px;height:auto}
+  .logo{font-size:19px;letter-spacing:3px}
+  .status{font-size:8px}
+  .mode button{padding:8px;font-size:9px}
   main{padding:15px 12px}
-  .hero{padding-top:27px}
+  .hero{padding-top:25px}
   h1{letter-spacing:-1.5px}
   .core-area{height:300px}
   .orbit{width:235px;height:235px}
   .core{width:125px;height:125px}
-  .floating{max-width:110px}
+  .floating{max-width:105px;font-size:8px}
   .grid{gap:9px}
   .panel{padding:13px}
-  .metric{font-size:22px}
+  .metric{font-size:21px}
   .chat-input{padding:9px}
-  .chat-input button{padding:0 13px}
+  .action-btn{padding:0 12px}
 }
 </style>
 </head>
 
 <body>
+
 <canvas id="particles"></canvas>
 
 <header class="nav">
@@ -536,10 +619,16 @@ button:disabled{opacity:.5;cursor:wait}
     AWAAZ
     <small>INTELLIGENCE SYSTEM</small>
   </div>
-  <div class="status"><span class="dot"></span>SYSTEM ONLINE</div>
+
+  <div class="status">
+    <span class="dot"></span>SYSTEM ONLINE
+  </div>
+
   <div class="mode">
-    <button class="active" id="personal" onclick="setMode('personal')">Personal</button>
-    <button id="business" onclick="setMode('business')">Business</button>
+    <button class="active" id="personal"
+      onclick="setMode('personal')">Personal</button>
+    <button id="business"
+      onclick="setMode('business')">Business</button>
   </div>
 </header>
 
@@ -547,29 +636,46 @@ button:disabled{opacity:.5;cursor:wait}
 
 <section class="hero">
   <div class="eyebrow">THE NEXT GENERATION OF INTELLIGENCE</div>
-  <h1>Beyond <span class="gradient">Artificial Intelligence.</span></h1>
+
+  <h1>
+    Beyond <span class="gradient">Artificial Intelligence.</span>
+  </h1>
+
   <p class="subtitle">
-    One intelligence. Your world. Your decisions. Your direction.<br>
-    Welcome to your personal intelligence command centre.
+    One intelligence. Your world. Your decisions. Your direction.
+    <br>Welcome to your personal intelligence command centre.
   </p>
 </section>
 
+<!-- CLICKABLE AWAAZ CORE -->
+
 <section class="core-area">
+
   <div class="orbit"></div>
-  <div class="core"></div>
+
+  <button class="core-launch" id="coreLaunch"
+    onclick="activateCore()" aria-label="Activate Awaaz Core">
+
+    <span class="core" id="coreOrb"></span>
+
+  </button>
 
   <div class="core-label">
     <strong>AWAAZ CORE</strong>
-    INTELLIGENCE ENGINE
+    <span id="coreText">INTELLIGENCE ENGINE</span>
+    <div class="core-hint">TAP TO CONNECT</div>
   </div>
 
   <div class="floating f1">✦ PERSONAL CONTEXT</div>
   <div class="floating f2">◈ WORLD INTELLIGENCE</div>
   <div class="floating f3">⌁ DAILY AWARENESS</div>
-  <div class="floating f4">✧ AI ANALYTICS</div>
+  <div class="floating f4">✧ AI CONVERSATION</div>
+
 </section>
 
-<div class="section-title">INTELLIGENCE OVERVIEW / LIVE INTERFACE</div>
+<div class="section-title">
+  INTELLIGENCE OVERVIEW / LIVE INTERFACE
+</div>
 
 <section class="grid">
 
@@ -607,78 +713,133 @@ button:disabled{opacity:.5;cursor:wait}
 
   <div class="panel">
     <div class="section-title">GLOBAL INTELLIGENCE NETWORK</div>
+
     <div class="chart">
       <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+
         <defs>
           <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stop-color="#39eaff" stop-opacity=".4"/>
             <stop offset="100%" stop-color="#39eaff" stop-opacity="0"/>
           </linearGradient>
         </defs>
+
         <g stroke="#6676a0" stroke-opacity=".18">
           <path d="M0 40H500 M0 80H500 M0 120H500 M0 160H500"/>
         </g>
-        <path d="M0 145 Q45 110 80 125 T160 85 T240 105 T320 45 T400 70 T500 20 L500 200 L0 200Z" fill="url(#area)"/>
-        <path d="M0 145 Q45 110 80 125 T160 85 T240 105 T320 45 T400 70 T500 20" fill="none" stroke="#39eaff" stroke-width="2"/>
-        <path d="M0 165 Q50 155 100 160 T200 130 T300 145 T400 105 T500 115" fill="none" stroke="#b45aff" stroke-width="2"/>
+
+        <path
+          d="M0 145 Q45 110 80 125 T160 85 T240 105 T320 45 T400 70 T500 20 L500 200 L0 200Z"
+          fill="url(#area)"/>
+
+        <path
+          d="M0 145 Q45 110 80 125 T160 85 T240 105 T320 45 T400 70 T500 20"
+          fill="none" stroke="#39eaff" stroke-width="2"/>
+
+        <path
+          d="M0 165 Q50 155 100 160 T200 130 T300 145 T400 105 T500 115"
+          fill="none" stroke="#b45aff" stroke-width="2"/>
+
       </svg>
     </div>
-    <div class="metric-label">Illustrative interface visualization — not verified live market data.</div>
+
+    <div class="metric-label">
+      Illustrative visualization — live data integration is a future module.
+    </div>
   </div>
 
   <div class="panel">
+
     <div class="section-title">INTELLIGENCE MODULES</div>
 
     <div class="activity">
       <div class="activity-icon">🌐</div>
-      <div>World Intelligence<small>Global information workspace</small></div>
+      <div>World Intelligence
+        <small>Global information workspace</small>
+      </div>
     </div>
 
     <div class="activity">
       <div class="activity-icon">🧠</div>
-      <div>Life Intelligence<small>Personal context workspace</small></div>
+      <div>Life Intelligence
+        <small>Personal context workspace</small>
+      </div>
     </div>
 
     <div class="activity">
       <div class="activity-icon">📊</div>
-      <div>Business Intelligence<small>Business insights workspace</small></div>
+      <div>Business Intelligence
+        <small>Business insights workspace</small>
+      </div>
     </div>
 
     <div class="activity">
       <div class="activity-icon">✦</div>
-      <div>AI Assistant<small>Connected conversational engine</small></div>
+      <div>AI Conversation
+        <small>Conversational intelligence engine</small>
+      </div>
     </div>
-  </div>
 
+  </div>
 </section>
 
-<section class="chat-panel">
+<!-- CONVERSATIONAL AI -->
+
+<section class="chat-panel" id="conversation">
 
   <div class="chat-head">
-    <strong>✦ AWAAZ AI ASSISTANT</strong>
-    <small>● READY TO RESPOND</small>
+    <strong>✦ AWAAZ CONVERSATIONAL AI</strong>
+    <small>● READY</small>
+  </div>
+
+  <div class="voice-status" id="voiceStatus">
+    LISTENING TO YOU...
   </div>
 
   <div class="messages" id="messages">
+
     <div class="message bot">
-      Welcome to Awaaz Intelligence.
+      Hello! Welcome to Awaaz.
 
-      I'm ready to help you understand, plan and explore your world.
+      I'm here to understand, communicate and help you navigate your world.
 
-      What would you like to work on?
+      Tap the Awaaz Core to start a conversation.
     </div>
+
   </div>
 
   <div class="quick">
-    <button onclick="quickAsk('Give me my daily briefing.')">Daily briefing</button>
-    <button onclick="quickAsk('Help me plan my day.')">Plan my day</button>
-    <button onclick="quickAsk('Analyse a business opportunity.')">Business insights</button>
-    <button onclick="startVoice()">🎙 Voice input</button>
+    <button onclick="quickAsk('Help me plan my day.')">
+      Plan my day
+    </button>
+
+    <button onclick="quickAsk('Give me a daily briefing.')">
+      Daily briefing
+    </button>
+
+    <button onclick="quickAsk('Help me explore a business opportunity.')">
+      Business insights
+    </button>
+
+    <button onclick="startVoice()">
+      🎙 Talk to Awaaz
+    </button>
+
+    <button onclick="stopAwaaz()">
+      ■ Stop voice
+    </button>
   </div>
 
   <div class="chat-input">
-    <input id="prompt" placeholder="Ask Awaaz anything..." onkeydown="if(event.key==='Enter')sendMessage()">
-    <button id="send" onclick="sendMessage()">SEND ↗</button>
+
+    <input
+      id="prompt"
+      placeholder="Talk to Awaaz... type your message"
+      onkeydown="if(event.key==='Enter')sendMessage()">
+
+    <button class="action-btn" id="send"
+      onclick="sendMessage()">SEND ↗</button>
+
   </div>
 
 </section>
@@ -690,14 +851,20 @@ button:disabled{opacity:.5;cursor:wait}
 </main>
 
 <script>
-// PARTICLE ANIMATION
+
+// ======================================
+// 1. BACKGROUND PARTICLE ANIMATION
+// ======================================
+
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
+
 let particles=[];
 
 function resize(){
   canvas.width=window.innerWidth;
   canvas.height=window.innerHeight;
+
   particles=Array.from({length:65},()=>({
     x:Math.random()*canvas.width,
     y:Math.random()*canvas.height,
@@ -708,14 +875,21 @@ function resize(){
 
 function animate(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
+
   particles.forEach(p=>{
     p.y-=p.v;
-    if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+
+    if(p.y<0){
+      p.y=canvas.height;
+      p.x=Math.random()*canvas.width;
+    }
+
     ctx.beginPath();
     ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
     ctx.fillStyle="rgba(105,180,255,.65)";
     ctx.fill();
   });
+
   requestAnimationFrame(animate);
 }
 
@@ -723,750 +897,451 @@ window.addEventListener("resize",resize);
 resize();
 animate();
 
-// DASHBOARD BARS
+
+// ======================================
+// 2. DASHBOARD VISUALS
+// ======================================
+
 for(let i=1;i<=4;i++){
+
   const el=document.getElementById("bars"+i);
+
   for(let j=0;j<13;j++){
-    const b=document.createElement("div");
-    b.className="bar";
-    b.style.height=(20+Math.random()*80)+"%";
-    el.appendChild(b);
+    const bar=document.createElement("div");
+
+    bar.className="bar";
+    bar.style.height=(20+Math.random()*80)+"%";
+
+    el.appendChild(bar);
   }
 }
 
-// AI CONNECTION
+
+// ======================================
+// 3. AWAAZ CONFIGURATION
+// ======================================
+
+// Keep this URL matched with your deployed backend.
+
 const API_BASE="https://awaaz-backend-j68d.onrender.com";
+
 let currentMode="personal";
 let history=[];
 let count=0;
 
+let voiceRepliesEnabled=false;
+let awaazListening=false;
+let awaazRecognition=null;
+let coreActive=false;
+
+
+// ======================================
+// 4. MODE SWITCHING
+// ======================================
+
 function setMode(mode){
+
   currentMode=mode;
-  document.getElementById("personal").classList.toggle("active",mode==="personal");
-  document.getElementById("business").classList.toggle("active",mode==="business");
-  addMessage("bot",mode==="personal"
-    ?"Personal Intelligence mode selected."
-    :"Business Intelligence mode selected.");
+
+  document.getElementById("personal")
+    .classList.toggle("active",mode==="personal");
+
+  document.getElementById("business")
+    .classList.toggle("active",mode==="business");
+
+  addMessage(
+    "bot",
+    mode==="personal"
+      ?"Personal Intelligence mode activated. Let's focus on you."
+      :"Business Intelligence mode activated. Let's focus on your business."
+  );
 }
 
+
+// ======================================
+// 5. MESSAGE DISPLAY
+// ======================================
+
 function addMessage(type,text){
+
   const box=document.getElementById("messages");
+
   const div=document.createElement("div");
+
   div.className="message "+type;
   div.textContent=text;
+
   box.appendChild(div);
+
   box.scrollTop=box.scrollHeight;
 }
 
-function quickAsk(text){
-  document.getElementById("prompt").value=text;
-  sendMessage();
+
+// ======================================
+// 6. CORE ACTIVATION
+// ======================================
+
+function activateCore(){
+
+  const orb=document.getElementById("coreOrb");
+  const coreText=document.getElementById("coreText");
+
+  document.getElementById("conversation")
+    .scrollIntoView({behavior:"smooth",block:"center"});
+
+  if(awaazListening){
+    stopAwaaz();
+    coreText.textContent="CORE READY";
+    return;
+  }
+
+  coreActive=true;
+  voiceRepliesEnabled=true;
+
+  coreText.textContent="AWAAZ ACTIVATED";
+
+  addMessage(
+    "bot",
+    "Hey! Welcome back. I'm here. What's on your mind today?"
+  );
+
+  speakAwaaz(
+    "Hey! Welcome to Awaaz. I'm here. What's on your mind today?"
+  );
+
+  // Start microphone only after explicit user activation.
+  setTimeout(()=>{
+    startVoice();
+  },1000);
 }
 
+
+// ======================================
+// 7. VOICE RECOGNITION
+// ======================================
+
+function startVoice(){
+
+  const SpeechRecognition=
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+
+    addMessage(
+      "bot",
+      "Voice recognition is not supported in this browser. You can continue by typing."
+    );
+
+    document.getElementById("prompt").focus();
+    return;
+  }
+
+  if(awaazListening)return;
+
+  awaazRecognition=new SpeechRecognition();
+
+  // Browser voice recognition locale.
+  awaazRecognition.lang="en-IN";
+
+  awaazRecognition.continuous=false;
+  awaazRecognition.interimResults=true;
+
+  const orb=document.getElementById("coreOrb");
+  const status=document.getElementById("voiceStatus");
+  const coreText=document.getElementById("coreText");
+
+  awaazRecognition.onstart=()=>{
+
+    awaazListening=true;
+
+    orb.classList.add("listening");
+
+    status.classList.add("show");
+
+    status.textContent="LISTENING TO YOU...";
+
+    coreText.textContent="LISTENING";
+  };
+
+  awaazRecognition.onresult=(event)=>{
+
+    let transcript="";
+
+    for(
+      let i=event.resultIndex;
+      i<event.results.length;
+      i++
+    ){
+      transcript+=event.results[i][0].transcript;
+    }
+
+    document.getElementById("prompt").value=transcript;
+
+    if(event.results[event.results.length-1].isFinal){
+
+      awaazRecognition.stop();
+
+      sendMessage();
+    }
+  };
+
+  awaazRecognition.onerror=(event)=>{
+
+    status.textContent="VOICE INPUT UNAVAILABLE";
+
+    if(event.error!=="no-speech" &&
+       event.error!=="aborted"){
+
+      addMessage(
+        "bot",
+        "I couldn't access voice input. Please check microphone permission or type your message."
+      );
+    }
+  };
+
+  awaazRecognition.onend=()=>{
+
+    awaazListening=false;
+
+    orb.classList.remove("listening");
+
+    status.classList.remove("show");
+
+    coreText.textContent="CORE READY";
+  };
+
+  try{
+
+    awaazRecognition.start();
+
+  }catch(error){
+
+    addMessage(
+      "bot",
+      "Unable to start voice recognition. Please try again."
+    );
+  }
+}
+
+
+// ======================================
+// 8. STOP VOICE
+// ======================================
+
+function stopAwaaz(){
+
+  if(awaazRecognition && awaazListening){
+    awaazRecognition.stop();
+  }
+
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+  }
+
+  awaazListening=false;
+
+  document.getElementById("coreOrb")
+    .classList.remove("listening","speaking");
+
+  document.getElementById("voiceStatus")
+    .classList.remove("show");
+
+  document.getElementById("coreText")
+    .textContent="CORE READY";
+}
+
+
+// ======================================
+// 9. SPOKEN AI RESPONSE
+// ======================================
+
+function speakAwaaz(text){
+
+  if(!voiceRepliesEnabled)return;
+
+  if(!("speechSynthesis" in window))return;
+
+  window.speechSynthesis.cancel();
+
+  const speech=new SpeechSynthesisUtterance(text);
+
+  speech.lang="en-IN";
+  speech.rate=1;
+  speech.pitch=1;
+
+  const orb=document.getElementById("coreOrb");
+
+  speech.onstart=()=>{
+    orb.classList.add("speaking");
+    document.getElementById("coreText")
+      .textContent="AWAAZ SPEAKING";
+  };
+
+  speech.onend=()=>{
+    orb.classList.remove("speaking");
+    document.getElementById("coreText")
+      .textContent="CORE READY";
+  };
+
+  speech.onerror=()=>{
+    orb.classList.remove("speaking");
+    document.getElementById("coreText")
+      .textContent="CORE READY";
+  };
+
+  window.speechSynthesis.speak(speech);
+}
+
+
+// ======================================
+// 10. AI CONVERSATION
+// ======================================
+
 async function sendMessage(){
+
   const input=document.getElementById("prompt");
+
   const button=document.getElementById("send");
+
   const message=input.value.trim();
 
   if(!message)return;
 
+  if(button.disabled)return;
+
   addMessage("user",message);
+
   input.value="";
+
   count++;
+
   document.getElementById("chatCount").textContent=
     String(count).padStart(2,"0");
 
   button.disabled=true;
-  button.textContent="...";
+  button.textContent="THINKING...";
 
   const loading=document.createElement("div");
+
   loading.className="message bot";
   loading.textContent="Awaaz is thinking...";
-  document.getElementById("messages").appendChild(loading);
+
+  document.getElementById("messages")
+    .appendChild(loading);
 
   try{
+
     const response=await fetch(API_BASE+"/chat",{
+
       method:"POST",
-      headers:{"Content-Type":"application/json"},
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
       body:JSON.stringify({
+
         message:message,
+
         history:history,
+
         language:"auto",
+
         mode:currentMode
+
       })
+
     });
 
     const data=await response.json();
+
     loading.remove();
 
     if(!response.ok){
-      throw new Error(data.detail || data.message || "API error "+response.status);
+
+      throw new Error(
+        data.detail ||
+        data.message ||
+        "API error "+response.status
+      );
     }
 
-    const answer=typeof data==="string" ? data :
-      data.reply || data.response || data.answer ||
-      data.message || (data.data && (
-        data.data.reply || data.data.response || data.data.answer
-      )) || JSON.stringify(data);
+    const answer=
+      typeof data==="string"
+      ?data
+      :data.reply ||
+       data.response ||
+       data.answer ||
+       data.message ||
+       (data.data && (
+         data.data.reply ||
+         data.data.response ||
+         data.data.answer
+       )) ||
+       JSON.stringify(data);
 
     addMessage("bot",answer);
 
-    history.push({role:"user",content:message});
-    history.push({role:"assistant",content:answer});
+    // Preserve recent conversation context.
+    history.push({
+      role:"user",
+      content:message
+    });
 
-    if(history.length>20)history=history.slice(-20);
+    history.push({
+      role:"assistant",
+      content:answer
+    });
+
+    // Keep the latest 10 conversation exchanges.
+    if(history.length>20){
+      history=history.slice(-20);
+    }
+
+    // Speak response when voice has been activated.
+    speakAwaaz(answer);
 
   }catch(error){
+
     loading.remove();
-    addMessage("bot","Connection issue: "+error.message+
-      "\nPlease check that your Awaaz backend is running and configured.");
+
+    addMessage(
+      "bot",
+      "I encountered a connection issue: "+
+      error.message+
+      "\nPlease check the Awaaz backend and API configuration."
+    );
+
   }finally{
+
     button.disabled=false;
     button.textContent="SEND ↗";
+
   }
 }
 
-// VOICE INPUT
-function startVoice(){
-  const SpeechRecognition=window.SpeechRecognition||
-    window.webkitSpeechRecognition;
 
-  if(!SpeechRecognition){
-    addMessage("bot","Voice input is not supported in this browser. Please use text input.");
-    return;
-  }
+// ======================================
+// 11. QUICK CONVERSATION
+// ======================================
 
-  const recognition=new SpeechRecognition();
-  recognition.lang="en-IN";
-  recognition.onresult=e=>{
-    document.getElementById("prompt").value=
-      e.results[0][0].transcript;
-    sendMessage();
-  };
-  recognition.onerror=()=>{
-    addMessage("bot","Voice recognition was unavailable. Please try again.");
-  };
-  recognition.start();
+function quickAsk(text){
+
+  document.getElementById("prompt").value=text;
+
+  sendMessage();
 }
+
+
+// ======================================
+// 12. INITIALIZATION
+// ======================================
+
+document.getElementById("prompt").focus();
+
 </script>
 
 </body>
 </html>
 
-.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 35px}
-.brand-icon{
- width:43px;height:43px;border-radius:14px;
- display:grid;place-items:center;font-size:24px;
- background:var(--rainbow);
- color:#140b24;
- box-shadow:0 0 30px #a16bff66;
- animation:brandGlow 4s infinite alternate;
-}
-@keyframes brandGlow{
- to{box-shadow:0 0 35px #ff55a599,0 0 60px #4e9bff44}
-}
-.brand-name{font:700 21px 'Space Grotesk';letter-spacing:2px}
-.brand-sub{font-size:8px;letter-spacing:2px;color:#a89abd;margin-top:3px}
-.nav-title{font-size:9px;letter-spacing:2px;color:#766c91;padding:14px 12px}
-.nav{
- text-decoration:none;color:#aaa0c0;padding:12px;
- border:1px solid transparent;border-radius:12px;
- display:flex;gap:12px;align-items:center;
- font-size:12px;margin:2px 0;transition:.25s;
-}
-.nav:hover,.nav.active{
- color:white;background:linear-gradient(100deg,#b15bff21,#398fff20);
- border-color:#a37aff40;
- box-shadow:inset 0 0 18px #9c6aff0c;
-}
-.nav i{font-style:normal;font-size:18px;width:21px;text-align:center}
-.profile{
- margin-top:auto;padding:13px;background:#ffffff08;
- border:1px solid var(--border);border-radius:14px;
- display:flex;align-items:center;gap:10px;
-}
-.avatar{
- width:37px;height:37px;border-radius:50%;
- display:grid;place-items:center;background:var(--rainbow);
- color:#10081f;font-weight:bold;
-}
-.profile small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
-.main{margin-left:250px;width:calc(100% - 250px);padding:25px 35px 45px;max-width:1800px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
-.overline{font-size:9px;letter-spacing:3px;color:#a79abd}
-.topbar h2{font:600 20px 'Space Grotesk';margin:5px 0}
-.top-actions{display:flex;align-items:center;gap:10px}
-.pill{
- background:#ffffff08;border:1px solid var(--border);
- padding:9px 13px;border-radius:30px;font-size:10px;color:#c7bbdc;
- display:flex;align-items:center;gap:8px;
-}
-.online-dot{width:7px;height:7px;border-radius:50%;background:#61f9bc;box-shadow:0 0 12px #61f9bc}
-.menu-btn{display:none}
-.rainbow-line{
- height:2px;background:var(--rainbow);
- background-size:250% 100%;
- animation:rainbowMove 5s linear infinite;
- opacity:.8;
-}
-@keyframes rainbowMove{to{background-position:250% 0}}
-.hero{
- border:1px solid #ffffff20;border-radius:25px;
- min-height:370px;position:relative;overflow:hidden;
- background:linear-gradient(115deg,#1a1031bb,#10132bc9,#231033aa);
- display:grid;grid-template-columns:1fr 1fr;
- box-shadow:0 15px 70px #09051388;
-}
-.hero:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(120deg,transparent 25%,#ffffff08 45%,transparent 65%);
- transform:translateX(-100%);
- animation:shine 8s infinite;
- pointer-events:none;
-}
-@keyframes shine{45%,100%{transform:translateX(100%)}}
-.hero-copy{padding:40px;align-self:center;z-index:2}
-.hero-tag{
- display:inline-flex;padding:8px 13px;border-radius:30px;
- border:1px solid #ae82ff66;background:#a16bff18;
- font-size:9px;letter-spacing:2px;color:#d8c4ff;
-}
-.hero h1{
- font:700 clamp(37px,5vw,65px)/1.05 'Space Grotesk';
- letter-spacing:-3px;margin:23px 0 15px;
-}
-.gradient-text{
- background:var(--rainbow);background-size:250%;
- animation:rainbowMove 6s linear infinite;
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{font-size:12px;color:#b5a9ca;line-height:1.9;max-width:430px}
-.buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
-.btn{
- border:0;padding:12px 18px;border-radius:11px;
- font-size:11px;font-weight:700;transition:.3s;
-}
-.btn-primary{
- color:white;background:var(--rainbow);background-size:250%;
- box-shadow:0 0 25px #a16bff30;
-}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 35px #a16bff77}
-.btn-secondary{background:#ffffff0b;border:1px solid var(--border);color:white}
-.btn-secondary:hover{background:#ffffff19}
-.universe-core{
- display:grid;place-items:center;position:relative;
- min-height:350px;
-}
-.core{
- width:230px;height:230px;border-radius:50%;
- position:relative;display:grid;place-items:center;
- background:radial-gradient(circle,#a16bff32,transparent 68%);
-}
-.core:before,.core:after{
- content:"";position:absolute;border-radius:50%;
- inset:0;border:2px solid transparent;
- background:linear-gradient(#110b22,#110b22) padding-box,var(--rainbow) border-box;
- opacity:.8;animation:spin 12s linear infinite;
-}
-.core:after{inset:20px;animation-direction:reverse;animation-duration:8s;opacity:.5}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core-orbit{
- position:absolute;inset:-24px;border:1px solid #a16bff55;
- border-radius:50%;transform:rotateX(65deg) rotate(-20deg);
- animation:orbit 9s linear infinite;
-}
-.core-orbit.two{inset:-45px;transform:rotateX(70deg) rotate(50deg);animation-duration:13s;animation-direction:reverse;border-color:#41e5df55}
-@keyframes orbit{to{transform:rotateX(65deg) rotate(340deg)}}
-.core-ball{
- width:135px;height:135px;border-radius:50%;
- position:relative;z-index:2;display:grid;place-items:center;
- background:
- radial-gradient(circle at 32% 25%,#ffffff,#b8a3ff 10%,#8c52f6 34%,#386bdc 62%,#102050 90%);
- box-shadow:0 0 35px #a16bff99,0 0 90px #4e9bff55,inset -10px -12px 25px #06051b;
- animation:breathe 3s ease-in-out infinite;
-}
-@keyframes breathe{50%{transform:scale(1.09);filter:hue-rotate(35deg);box-shadow:0 0 60px #ff55a588,0 0 110px #4e9bff66}}
-.core-symbol{font-size:53px;color:white;text-shadow:0 0 20px white}
-.core-label{
- position:absolute;bottom:-48px;letter-spacing:3px;
- font-size:9px;color:#c1b3f6;white-space:nowrap;
-}
-.float-label{
- position:absolute;font-size:9px;color:#ddd0ff;
- background:#1b1430cc;border:1px solid #ffffff22;
- border-radius:20px;padding:9px 13px;backdrop-filter:blur(10px);
- animation:float 4s ease-in-out infinite;
-}
-.float-label.one{top:13%;left:0}
-.float-label.two{bottom:15%;right:0;animation-delay:1s}
-@keyframes float{50%{transform:translateY(-12px)}}
-.section-title{
- display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px;
-}
-.section-title h3{font:600 15px 'Space Grotesk';margin:0}
-.section-title span{font-size:9px;color:var(--muted);letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:17px;backdrop-filter:blur(18px);
- position:relative;overflow:hidden;transition:.3s;
-}
-.card:hover{border-color:#b28aff66;transform:translateY(-3px);box-shadow:0 10px 35px #a16bff12}
-.stat:after{
- content:"";position:absolute;top:0;left:0;right:0;height:2px;
- background:var(--rainbow);opacity:.8;
-}
-.stat-top{display:flex;justify-content:space-between;font-size:9px;color:#b2a5ca;letter-spacing:1px}
-.stat-icon{font-size:20px}
-.stat-value{font:600 25px 'Space Grotesk';margin-top:17px}
-.stat-note{font-size:9px;color:#897e9e;margin-top:5px}
-.main-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:15px;margin-top:15px}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.card-head h3{font:600 14px 'Space Grotesk';margin:0}
-.card-head small{display:block;color:#9488ab;font-size:9px;margin-top:5px}
-.badge{
- font-size:9px;color:#d3bcff;background:#9c6bff20;
- padding:7px 10px;border-radius:20px;border:1px solid #a16bff35;
-}
-.chat-box{height:260px;overflow-y:auto}
-.chat-box::-webkit-scrollbar{width:4px}
-.chat-box::-webkit-scrollbar-thumb{background:#7652bd;border-radius:5px}
-.message{
- padding:12px 14px;border-radius:13px;margin:10px 0;
- font-size:11px;line-height:1.7;max-width:90%;
- white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.bot{background:linear-gradient(110deg,#542c7a55,#263d8055);border:1px solid #a16bff30}
-.user{margin-left:auto;background:linear-gradient(110deg,#773baf,#3c69b8);color:white}
-.message-label{font-size:8px;letter-spacing:1.5px;color:#b9a1e9;margin:5px 0}
-.chat-form{display:flex;gap:8px;margin-top:13px}
-.chat-form input,.field{
- min-width:0;width:100%;padding:13px;border-radius:10px;
- border:1px solid var(--border);background:#080716aa;color:white;outline:none;
- font-size:11px;
-}
-.chat-form input:focus,.field:focus{border-color:#aa7aff}
-.send{
- width:45px;flex-shrink:0;border:0;border-radius:10px;
- background:var(--rainbow);color:white;font-size:18px;
-}
-.mode-select{
- background:#17102b;color:white;border:1px solid var(--border);
- border-radius:8px;padding:8px;font-size:10px;
-}
-.task-list{display:grid;gap:8px}
-.task-item{
- display:flex;align-items:center;gap:9px;padding:11px;
- background:#ffffff07;border:1px solid var(--border);
- border-radius:10px;font-size:10px;
-}
-.task-item input{accent-color:#a16bff}
-.task-item.done span{text-decoration:line-through;color:#766b8c}
-.task-form{display:flex;gap:7px;margin-top:12px}
-.task-form .field{flex:1}
-.small-btn{padding:10px;border-radius:9px;border:1px solid #a16bff55;background:#8c5bdd25;color:white;font-size:10px}
-.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
-.radar-output,.briefing-output{
- color:#c1b5d5;font-size:11px;line-height:1.9;
- white-space:pre-wrap;margin:12px 0;min-height:65px;
-}
-.form-stack{display:grid;gap:9px}
-textarea.field{min-height:75px;resize:vertical}
-.system-row{
- display:flex;justify-content:space-between;padding:12px 0;
- border-bottom:1px solid var(--border);font-size:10px;
-}
-.system-row span:first-child{color:#988cab}
-.system-row span:last-child{color:#d8c9f4}
-.footer{text-align:center;font-size:9px;letter-spacing:3px;color:#746786;padding:35px 0}
-@media(max-width:1050px){
- .main{padding:20px;margin-left:220px;width:calc(100% - 220px)}
- .sidebar{width:220px}
- .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:720px){
- .sidebar{transform:translateX(-100%);width:260px}
- .sidebar.open{transform:translateX(0)}
- .main{margin:0;width:100%;padding:16px}
- .menu-btn{display:block;background:#ffffff10;color:white;border:1px solid var(--border);border-radius:9px;padding:9px}
- .hero{grid-template-columns:1fr}
- .hero-copy{padding:27px}
- .hero h1{font-size:43px}
- .universe-core{min-height:285px}
- .core{transform:scale(.85)}
- .main-grid,.bottom-grid{grid-template-columns:1fr}
- .stats{gap:9px}
- .stat{padding:13px}
- .stat-value{font-size:21px}
- .topbar h2{font-size:16px}
- .pill{padding:8px;font-size:9px}
-}
-</style>
-</head>
-
-<body>
-<canvas id="universe"></canvas>
-
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand">
-  <div class="brand-icon">✦</div>
-  <div>
-   <div class="brand-name">AWAAZ</div>
-   <div class="brand-sub">RAINBOW INTELLIGENCE OS</div>
-  </div>
- </div>
-
- <div class="nav-title">MAIN UNIVERSE</div>
- <a class="nav active" href="#home"><i>◈</i>Command Center</a>
- <a class="nav" href="#assistant"><i>✧</i>AI Intelligence</a>
- <a class="nav" href="#radar"><i>◎</i>Life Radar</a>
- <a class="nav" href="#briefing"><i>◷</i>Daily Intelligence</a>
- <a class="nav" href="#tasks"><i>✓</i>My Tasks</a>
-
- <div class="nav-title">INTELLIGENCE MODES</div>
- <a class="nav" href="#assistant" onclick="setMode('personal')"><i>◉</i>Personal AI</a>
- <a class="nav" href="#assistant" onclick="setMode('business')"><i>▣</i>Business AI</a>
- <a class="nav" href="#system"><i>⌘</i>System Core</a>
-
- <div class="profile">
-  <div class="avatar">A</div>
-  <div><strong style="font-size:11px">Awaaz Workspace</strong><small>Personal Intelligence</small></div>
- </div>
-</aside>
-
-<main class="main" id="home">
-<header class="topbar">
- <div style="display:flex;align-items:center;gap:12px">
-  <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-  <div>
-   <div class="overline">WELCOME TO THE INTELLIGENCE UNIVERSE</div>
-   <h2>Command Center <span class="gradient-text">✦</span></h2>
-  </div>
- </div>
- <div class="top-actions">
-  <div class="pill"><span class="online-dot" id="onlineDot"></span><span id="connection">Connecting</span></div>
-  <button class="small-btn" onclick="checkHealth()">↻</button>
- </div>
-</header>
-
-<div class="rainbow-line"></div>
-
-<section class="hero">
- <div class="hero-copy">
-  <div class="hero-tag">✦ BEYOND ARTIFICIAL INTELLIGENCE</div>
-  <h1>ENTER THE<br><span class="gradient-text">AI UNIVERSE.</span></h1>
-  <p>One intelligence. Infinite possibilities. Your personal and business world, connected through a new generation of AI.</p>
-  <div class="buttons">
-   <button class="btn btn-primary" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">✦ Explore Awaaz</button>
-   <button class="btn btn-secondary" onclick="document.getElementById('radar').scrollIntoView({behavior:'smooth'})">Discover Intelligence ↗</button>
-  </div>
- </div>
-
- <div class="universe-core">
-  <div class="float-label one">✧ AI THINKING SPACE</div>
-  <div class="core">
-   <div class="core-orbit"></div>
-   <div class="core-orbit two"></div>
-   <div class="core-ball"><span class="core-symbol">✦</span></div>
-   <div class="core-label">AWAAZ INTELLIGENCE CORE</div>
-  </div>
-  <div class="float-label two">∞ INFINITE POSSIBILITIES</div>
- </div>
-</section>
-
-<div class="section-title">
- <h3>Intelligence Overview</h3><span>YOUR DIGITAL WORLD</span>
-</div>
-
-<section class="stats">
- <div class="card stat">
-  <div class="stat-top">AI CONNECTION <span>◉</span></div>
-  <div class="stat-value" id="apiStat">...</div>
-  <div class="stat-note">Backend connection</div>
- </div>
- <div class="card stat">
-  <div class="stat-top">YOUR TASKS <span>✓</span></div>
-  <div class="stat-value" id="taskStat">0</div>
-  <div class="stat-note">Workspace tasks</div>
- </div>
- <div class="card stat">
-  <div class="stat-top">ACTIVE MODE <span>✧</span></div>
-  <div class="stat-value" id="modeStat" style="font-size:20px">Personal</div>
-  <div class="stat-note">Intelligence profile</div>
- </div>
- <div class="card stat">
-  <div class="stat-top">AI ENGINE <span>⌘</span></div>
-  <div class="stat-value" style="font-size:20px">AWAAZ</div>
-  <div class="stat-note" id="modelStat">Spectrum Intelligence</div>
- </div>
-</section>
-
-<section class="main-grid">
- <div class="card" id="assistant">
-  <div class="card-head">
-   <div><h3>✦ Awaaz AI Assistant</h3><small>YOUR INTELLIGENT CONVERSATION</small></div>
-   <select class="mode-select" id="modeSelect" onchange="setMode(this.value)">
-    <option value="personal">Personal</option>
-    <option value="business">Business</option>
-   </select>
-  </div>
-
-  <div class="chat-box" id="messages">
-   <div class="message-label">AWAAZ INTELLIGENCE CORE</div>
-   <div class="message bot">Welcome to your AI universe. I'm Awaaz. Let's explore ideas, solve problems and build your future. ✦</div>
-  </div>
-
-  <form class="chat-form" id="chatForm">
-   <input id="userInput" placeholder="Talk to your intelligence..." required autocomplete="off">
-   <button class="send" id="sendBtn">↗</button>
-  </form>
-  <div style="font-size:9px;color:#837796;margin-top:9px">✧ Powered by your Awaaz AI backend</div>
- </div>
-
- <div class="card" id="tasks">
-  <div class="card-head">
-   <div><h3>◈ Task Intelligence</h3><small>YOUR ACTION SPACE</small></div>
-   <span class="badge">LIVE WORKSPACE</span>
-  </div>
-  <div class="task-list" id="taskList">Loading tasks...</div>
-  <form class="task-form" id="taskForm">
-   <input class="field" id="taskInput" placeholder="Create a new task..." required>
-   <button class="small-btn">Add +</button>
-  </form>
-  <button class="small-btn" style="margin-top:10px" onclick="refreshTasks()">↻ Refresh tasks</button>
- </div>
-</section>
-
-<section class="bottom-grid">
- <div class="card" id="radar">
-  <div class="card-head">
-   <div><h3>◎ Life Radar</h3><small>YOUR PERSONAL DIRECTION ENGINE</small></div>
-   <span>✧</span>
-  </div>
-  <div class="form-stack">
-   <input class="field" id="goalsInput" placeholder="Your goals (separate with commas)">
-   <textarea class="field" id="contextInput" placeholder="Tell Awaaz what's happening in your world..."></textarea>
-   <button class="btn btn-primary" onclick="generateRadar()">Generate Intelligence ✦</button>
-  </div>
-  <div class="radar-output" id="radarOutput">Your personal intelligence will appear here.</div>
- </div>
-
- <div class="card" id="briefing">
-  <div class="card-head">
-   <div><h3>◷ Daily Intelligence</h3><small>YOUR DAILY BRIEFING</small></div>
-   <span>✦</span>
-  </div>
-  <div class="briefing-output" id="briefingOutput">Your daily intelligence briefing is waiting.</div>
-  <button class="btn btn-primary" onclick="generateBriefing()">Generate Daily Briefing ↗</button>
- </div>
-</section>
-
-<section class="card" id="system" style="margin-top:15px">
- <div class="card-head">
-  <div><h3>⌘ System Intelligence</h3><small>AWAAZ CORE STATUS</small></div>
-  <span class="badge">SYSTEM MONITOR</span>
- </div>
- <div class="system-row"><span>Backend</span><span id="healthBackend">Checking...</span></div>
- <div class="system-row"><span>API Configuration</span><span id="healthApi">Checking...</span></div>
- <div class="system-row"><span>AI Model</span><span id="healthModel">Checking...</span></div>
- <div class="system-row"><span>Frontend</span><span>Active</span></div>
- <p style="font-size:9px;color:#8d809f;line-height:1.8">External accounts and phone integrations require authorized connections. This dashboard does not claim access to unconnected services.</p>
-</section>
-
-<footer class="footer">PROJECT AWAAZ · A NEW INTELLIGENCE UNIVERSE</footer>
-</main>
-</div>
-
-<script>
-/* BACKEND CONNECTION */
-const API_BASE="https://awaaz-backend-j68d.onrender.com";
-let currentMode="personal";
-let tasks=[];
-
-/* ANIMATED UNIVERSE PARTICLES */
-const canvas=document.getElementById("universe");
-const ctx=canvas.getContext("2d");
-let stars=[];
-function resize(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars=Array.from({length:100},()=>({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
-  r:Math.random()*1.7+.3,
-  speed:Math.random()*.35+.08,
-  hue:Math.random()*300+30
- }));
-}
-function animate(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
- stars.forEach(s=>{
-  s.y-=s.speed;
-  if(s.y<0){s.y=innerHeight;s.x=Math.random()*innerWidth}
-  ctx.beginPath();
-  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  ctx.fillStyle=`hsla(${s.hue},95%,75%,.65)`;
-  ctx.shadowBlur=10;
-  ctx.shadowColor=`hsl(${s.hue},100%,65%)`;
-  ctx.fill();
- });
- requestAnimationFrame(animate);
-}
-addEventListener("resize",resize);
-resize();animate();
-
-/* API */
-async function api(path,options={}){
- const response=await fetch(API_BASE+path,{
-  ...options,
-  headers:{"Content-Type":"application/json",...(options.headers||{})}
- });
- if(!response.ok){
-  let msg="Request failed: "+response.status;
-  try{let d=await response.json();msg=d.detail||msg}catch(e){}
-  throw Error(msg);
- }
- return response.json();
-}
-
-function setMode(mode){
- currentMode=mode;
- document.getElementById("modeSelect").value=mode;
- document.getElementById("modeStat").textContent=mode==="business"?"Business":"Personal";
-}
-
-function addMessage(text,type){
- const box=document.getElementById("messages");
- const label=document.createElement("div");
- label.className="message-label";
- label.textContent=type==="user"?"YOU":"AWAAZ INTELLIGENCE";
- const msg=document.createElement("div");
- msg.className="message "+type;
- msg.textContent=text;
- box.append(label,msg);
- box.scrollTop=box.scrollHeight;
-}
-
-document.getElementById("chatForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const input=document.getElementById("userInput");
- const btn=document.getElementById("sendBtn");
- const message=input.value.trim();
- if(!message)return;
- addMessage(message,"user");
- input.value="";
- btn.disabled=true;
- btn.textContent="...";
- try{
-  const data=await api("/chat",{
-   method:"POST",
-   body:JSON.stringify({message,mode:currentMode})
-  });
-  addMessage(data.response||data.answer||data.reply||"No response received.","bot");
- }catch(err){
-  addMessage("Connection issue: "+err.message,"bot");
- }finally{
-  btn.disabled=false;btn.textContent="↗";
- }
-});
-
-/* HEALTH */
-async function checkHealth(){
- try{
-  const d=await api("/health");
-  const ok=d.status==="ok";
-  document.getElementById("connection").textContent=ok?"AI ONLINE":"SYSTEM ISSUE";
-  document.getElementById("onlineDot").style.background=ok?"#61f9bc":"#ff6688";
-  document.getElementById("apiStat").textContent=ok?"ONLINE":"ISSUE";
-  document.getElementById("healthBackend").textContent=ok?"Connected":"Unavailable";
-  document.getElementById("healthApi").textContent=d.api_configured?"Configured":"Not configured";
-  document.getElementById("healthModel").textContent=d.model||"Connected";
-  document.getElementById("modelStat").textContent=d.model||"AI Connected";
- }catch(e){
-  document.getElementById("connection").textContent="OFFLINE";
-  document.getElementById("onlineDot").style.background="#ff6688";
-  document.getElementById("apiStat").textContent="OFFLINE";
-  document.getElementById("healthBackend").textContent="Unavailable";
-  document.getElementById("healthApi").textContent="Unknown";
-  document.getElementById("healthModel").textContent="Unknown";
- }
-}
-
-/* TASKS */
-async function refreshTasks(){
- const list=document.getElementById("taskList");
- try{
-  const d=await api("/tasks");
-  tasks=Array.isArray(d)?d:(d.tasks||[]);
-  document.getElementById("taskStat").textContent=tasks.filter(t=>!t.completed).length;
-  list.innerHTML="";
-  if(!tasks.length){list.textContent="Your workspace is ready for its first task.";return}
-  tasks.forEach(t=>{
-   const row=document.createElement("label");
-   row.className="task-item "+(t.completed?"done":"");
-   const check=document.createElement("input");
-   check.type="checkbox";check.checked=!!t.completed;
-   check.addEventListener("change",()=>updateTask(t.id,check.checked));
-   const span=document.createElement("span");
-   span.textContent=t.title+" · "+(t.priority||"normal");
-   row.append(check,span);list.append(row);
-  });
- }catch(e){list.textContent="Task connection: "+e.message}
-}
-async function updateTask(id,completed){
- try{
-  await api("/tasks/"+encodeURIComponent(id),{
-   method:"PATCH",body:JSON.stringify({completed})
-  });
-  refreshTasks();
- }catch(e){alert(e.message)}
-}
-document.getElementById("taskForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const input=document.getElementById("taskInput");
- const title=input.value.trim();
- if(!title)return;
- try{
-  await api("/tasks",{
-   method:"POST",
-   body:JSON.stringify({title,priority:"normal"})
-  });
-  input.value="";refreshTasks();
- }catch(e){alert("Task error: "+e.message)}
-});
-
-/* LIFE RADAR */
-async function generateRadar(){
- const output=document.getElementById("radarOutput");
- output.textContent="✦ Awaaz is analysing your goals...";
- try{
-  const d=await api("/life-radar",{
-   method:"POST",
-   body:JSON.stringify({
-    goals:document.getElementById("goalsInput").value.split(",").map(x=>x.trim()).filter(Boolean),
-    context:document.getElementById("contextInput").value,
-    mode:currentMode
-   })
-  });
-  output.textContent=d.radar||"No radar response received.";
- }catch(e){output.textContent="Life Radar: "+e.message}
-}
-
-/* DAILY BRIEFING */
-async function generateBriefing(){
- const output=document.getElementById("briefingOutput");
- output.textContent="✦ Generating your intelligence...";
- try{
-  const d=await api("/briefing");
-  output.textContent=d.briefing||"No briefing received.";
- }catch(e){output.textContent="Briefing: "+e.message}
-}
-
-/* STARTUP */
-checkHealth();
-refreshTasks();
-</script>
-</body>
-</html>
