@@ -1,4 +1,5 @@
 
+
 import os
 import logging
 from datetime import datetime, timezone
@@ -14,7 +15,6 @@ from openai import (
     APITimeoutError
 )
 
-# Authentication router
 from auth import router as auth_router
 
 
@@ -22,15 +22,26 @@ from auth import router as auth_router
 # CONFIGURATION
 # =========================================
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+)
 
 logger = logging.getLogger("awaaz")
 
 APP_NAME = "Project Awaaz"
-APP_VERSION = "6.1.0"
+APP_VERSION = "6.1.1"
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-API_KEY = os.getenv("OPENAI_API_KEY")
+MODEL = os.getenv(
+    "OPENAI_MODEL",
+    "gpt-4o-mini"
+).strip()
+
+# Read and normalize the key at process startup.
+API_KEY = os.getenv(
+    "OPENAI_API_KEY",
+    ""
+).strip()
 
 app = FastAPI(
     title="Project Awaaz API",
@@ -45,13 +56,16 @@ app = FastAPI(
 
 origins = [
     origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", "*").split(",")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "*"
+    ).split(",")
     if origin.strip()
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=origins or ["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -62,15 +76,43 @@ app.add_middleware(
 # OPENAI CLIENT
 # =========================================
 
-client = (
-    OpenAI(
-        api_key=API_KEY,
-        timeout=40.0,
-        max_retries=1
+client = None
+
+if API_KEY:
+
+    if API_KEY.lower().startswith("bearer "):
+
+        logger.error(
+            "OPENAI_API_KEY appears to contain a Bearer prefix. "
+            "Store only the API key in Render."
+        )
+
+    else:
+
+        try:
+
+            client = OpenAI(
+                api_key=API_KEY,
+                timeout=40.0,
+                max_retries=0
+            )
+
+            logger.info(
+                "OpenAI client initialized. Model: %s",
+                MODEL
+            )
+
+        except Exception:
+
+            logger.exception(
+                "OpenAI client initialization failed"
+            )
+
+else:
+
+    logger.error(
+        "OPENAI_API_KEY is missing or empty."
     )
-    if API_KEY
-    else None
-)
 
 
 # =========================================
@@ -84,31 +126,64 @@ app.include_router(auth_router)
 # REQUEST MODELS
 # =========================================
 
+class ChatHistoryItem(BaseModel):
+
+    role: Literal["user", "assistant"]
+
+    content: str = Field(
+        min_length=1,
+        max_length=12000
+    )
+
+
 class ChatRequest(BaseModel):
+
     message: str = Field(
         min_length=1,
         max_length=12000
     )
 
-    mode: Literal["personal", "business"] = "personal"
+    mode: Literal[
+        "personal",
+        "business"
+    ] = "personal"
+
+    history: list[ChatHistoryItem] = Field(
+        default_factory=list,
+        max_length=20
+    )
+
+    language: str = Field(
+        default="auto",
+        max_length=30
+    )
 
 
 class ChatResponse(BaseModel):
+
     response: str
+
     model: str
+
     mode: str
 
 
 class TaskCreate(BaseModel):
+
     title: str = Field(
         min_length=1,
         max_length=300
     )
 
-    priority: Literal["low", "medium", "high"] = "medium"
+    priority: Literal[
+        "low",
+        "medium",
+        "high"
+    ] = "medium"
 
 
 class LifeRadarRequest(BaseModel):
+
     goals: list[str] = Field(
         default_factory=list,
         max_length=10
@@ -119,7 +194,10 @@ class LifeRadarRequest(BaseModel):
         max_length=6000
     )
 
-    mode: Literal["personal", "business"] = "personal"
+    mode: Literal[
+        "personal",
+        "business"
+    ] = "personal"
 
 
 # =========================================
@@ -127,55 +205,15 @@ class LifeRadarRequest(BaseModel):
 # =========================================
 
 tasks = []
+
 task_counter = 1
 
 
 # =========================================
-# A W A A Z  AI ENGINE
+# AI SYSTEM PROMPTS
 # =========================================
 
-def ask_ai(message: str, mode: str = "personal") -> str:
-
-    if not API_KEY or not client:
-        logger.error("OPENAI_API_KEY is not configured")
-
-        raise HTTPException(
-            status_code=503,
-            detail="AI is not configured. Check OPENAI_API_KEY in Render."
-        )
-
-    if mode == "business":
-
-        system_prompt = """
-You are Awaaz Business Intelligence.
-
-You are an intelligent business assistant.
-
-Your responsibilities:
-
-- Business priorities
-- Business planning and strategy
-- Operations and productivity
-- Decision support
-- Opportunity identification
-- Business growth ideas
-- Problem solving
-
-Think clearly and strategically.
-
-Provide practical recommendations.
-
-Never invent financial data, customers,
-market research or completed work.
-
-Clearly identify assumptions.
-
-Help users make better decisions.
-"""
-
-    else:
-
-        system_prompt = """
+PERSONAL_PROMPT = """
 You are Awaaz Personal Intelligence.
 
 You are an intelligent personal life assistant.
@@ -204,43 +242,179 @@ Your purpose is to help people
 think clearly and move forward.
 """
 
+
+BUSINESS_PROMPT = """
+You are Awaaz Business Intelligence.
+
+You are an intelligent business assistant.
+
+Your responsibilities:
+
+- Business priorities
+- Business planning and strategy
+- Operations and productivity
+- Decision support
+- Opportunity identification
+- Business growth ideas
+- Problem solving
+
+Think clearly and strategically.
+
+Provide practical recommendations.
+
+Never invent financial data, customers,
+market research or completed work.
+
+Clearly identify assumptions.
+
+Help users make better decisions.
+"""
+
+
+# =========================================
+# AI ENGINE
+# =========================================
+
+def ask_ai(
+    message: str,
+    mode: str = "personal",
+    history=None,
+    language: str = "auto"
+) -> str:
+
+    if not API_KEY or not client:
+
+        logger.error(
+            "AI request rejected: API client is not configured."
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Awaaz AI is not configured. "
+                "Check the OPENAI_API_KEY environment variable."
+            )
+        )
+
+    if mode not in ("personal", "business"):
+
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid Awaaz mode."
+        )
+
+    system_prompt = (
+        BUSINESS_PROMPT
+        if mode == "business"
+        else PERSONAL_PROMPT
+    )
+
+    if language and language.lower() != "auto":
+
+        system_prompt += (
+            "\n\nRespond using this language preference: "
+            + language
+        )
+
+    messages = [
+        {
+            "role": "system",
+            "content": system_prompt
+        }
+    ]
+
+    # Add previous conversation context.
+    if history:
+
+        safe_history = history[-20:]
+
+        for item in safe_history:
+
+            role = (
+                item.role
+                if isinstance(item, ChatHistoryItem)
+                else item.get("role")
+            )
+
+            content = (
+                item.content
+                if isinstance(item, ChatHistoryItem)
+                else item.get("content")
+            )
+
+            if (
+                role in ("user", "assistant")
+                and isinstance(content, str)
+                and content.strip()
+            ):
+
+                # The frontend already includes the current
+                # message in its history. Avoid sending it twice.
+                if (
+                    role == "user"
+                    and content.strip() == message.strip()
+                    and item == safe_history[-1]
+                ):
+                    continue
+
+                messages.append({
+                    "role": role,
+                    "content": content
+                })
+
+    messages.append({
+        "role": "user",
+        "content": message
+    })
+
     try:
 
         result = client.chat.completions.create(
             model=MODEL,
-
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_prompt
-                },
-                {
-                    "role": "user",
-                    "content": message
-                }
-            ],
-
-            timeout=40
+            messages=messages
         )
+
+        if not result.choices:
+
+            logger.error(
+                "OpenAI returned no completion choices."
+            )
+
+            raise HTTPException(
+                status_code=502,
+                detail="Awaaz received no AI completion."
+            )
 
         answer = result.choices[0].message.content
 
-        if not answer:
-            logger.warning("AI returned an empty response")
+        if not answer or not answer.strip():
+
+            logger.warning(
+                "OpenAI returned an empty response."
+            )
 
             raise HTTPException(
                 status_code=502,
                 detail="Awaaz received an empty AI response."
             )
 
-        return answer
+        logger.info(
+            "AI request successful. Model: %s | Request ID: %s",
+            MODEL,
+            getattr(result, "_request_id", None)
+        )
+
+        return answer.strip()
 
     except HTTPException:
+
         raise
 
     except APITimeoutError:
 
-        logger.exception("OpenAI request timed out")
+        logger.exception(
+            "OpenAI request timed out."
+        )
 
         raise HTTPException(
             status_code=504,
@@ -249,7 +423,9 @@ think clearly and move forward.
 
     except APIConnectionError:
 
-        logger.exception("OpenAI connection failed")
+        logger.exception(
+            "OpenAI connection failed."
+        )
 
         raise HTTPException(
             status_code=503,
@@ -258,23 +434,77 @@ think clearly and move forward.
 
     except APIStatusError as error:
 
-        logger.error(
-            "OpenAI API error. Status: %s | Request ID: %s",
-            error.status_code,
-            error.request_id
+        status_code = error.status_code
+
+        error_code = getattr(
+            error,
+            "code",
+            None
         )
+
+        error_type = getattr(
+            error,
+            "type",
+            None
+        )
+
+        error_message = getattr(
+            error,
+            "message",
+            None
+        )
+
+        logger.error(
+            "OPENAI PROVIDER ERROR | "
+            "HTTP: %s | CODE: %s | TYPE: %s | "
+            "MESSAGE: %s | REQUEST ID: %s",
+            status_code,
+            error_code,
+            error_type,
+            str(error_message or error)[:1000],
+            getattr(error, "request_id", None)
+        )
+
+        if status_code == 401:
+
+            detail = (
+                "OpenAI authentication failed (401). "
+                "Check the API key, project access and "
+                "organization configuration in Render."
+            )
+
+        elif status_code == 403:
+
+            detail = (
+                "OpenAI access was denied (403). "
+                "Check project permissions and model access."
+            )
+
+        elif status_code == 429:
+
+            detail = (
+                "OpenAI rate limit or quota error (429). "
+                "Check API usage and billing limits."
+            )
+
+        else:
+
+            detail = (
+                f"AI provider returned an error "
+                f"(HTTP {status_code}). "
+                f"Check backend logs for diagnostics."
+            )
 
         raise HTTPException(
             status_code=502,
-            detail=(
-                f"AI provider returned an error "
-                f"(HTTP {error.status_code})."
-            )
+            detail=detail
         )
 
     except Exception:
 
-        logger.exception("Unexpected Awaaz AI error")
+        logger.exception(
+            "Unexpected Awaaz AI engine error."
+        )
 
         raise HTTPException(
             status_code=500,
@@ -305,8 +535,12 @@ def home():
 def health():
 
     return {
+        "app": APP_NAME,
+        "version": APP_VERSION,
         "status": "ok",
-        "api_configured": bool(API_KEY),
+        "api_configured": bool(API_KEY and client),
+        "api_key_present": bool(API_KEY),
+        "provider_authentication": "not_tested",
         "model": MODEL,
         "timestamp": datetime.now(
             timezone.utc
@@ -318,12 +552,17 @@ def health():
 # AI CHAT ENDPOINT
 # =========================================
 
-@app.post("/chat", response_model=ChatResponse)
+@app.post(
+    "/chat",
+    response_model=ChatResponse
+)
 def chat(data: ChatRequest):
 
     response = ask_ai(
-        data.message,
-        data.mode
+        message=data.message,
+        mode=data.mode,
+        history=data.history,
+        language=data.language
     )
 
     return ChatResponse(
@@ -414,7 +653,10 @@ def life_radar(data: LifeRadarRequest):
     )
 
     if not task_summary:
-        task_summary = "No pending tasks have been added."
+
+        task_summary = (
+            "No pending tasks have been added."
+        )
 
     goals_summary = "\n".join(
         f"- {goal}"
@@ -422,6 +664,7 @@ def life_radar(data: LifeRadarRequest):
     )
 
     if not goals_summary:
+
         goals_summary = "No goals provided."
 
     prompt = f"""
@@ -474,15 +717,10 @@ Mode: {data.mode}
         "generated_at": datetime.now(
             timezone.utc
         ).isoformat(),
-
         "mode": data.mode,
-
         "pending_tasks": len(pending_tasks),
-
         "completed_tasks": len(completed_tasks),
-
         "goals_received": len(data.goals),
-
         "radar": radar
     }
 
@@ -507,21 +745,17 @@ def create_task(data: TaskCreate):
     title = data.title.strip()
 
     if not title:
+
         raise HTTPException(
             status_code=422,
             detail="Task title cannot be empty."
         )
 
     task = {
-
         "id": task_counter,
-
         "title": title,
-
         "priority": data.priority,
-
         "completed": False,
-
         "created_at": datetime.now(
             timezone.utc
         ).isoformat()
@@ -595,7 +829,9 @@ Rules:
 
     suggestions = ask_ai(
         prompt,
-        data.mode
+        data.mode,
+        history=data.history,
+        language=data.language
     )
 
     return {
